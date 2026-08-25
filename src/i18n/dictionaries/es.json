@@ -79,7 +79,8 @@
       "description": "Infraestructura enterprise con cumplimiento de normativas locales, cifrado end-to-end y SLA garantizado."
     },
     "flow": {
-      "label": "Recorrido de una conversación",
+      "title": "Qué pasa cuando alguien escribe",
+      "intro": "La IA no trabaja sola: responde con el conocimiento de tu empresa, conectada a tus sistemas internos y con tu equipo como respaldo.",
       "client": "Cliente",
       "channels": "Canales",
       "channelWeb": "Chat web",
@@ -87,14 +88,15 @@
       "knowledge": "Conocimiento de tu empresa",
       "systems": "Integraciones con tus sistemas",
       "human": "Asesor humano",
-      "modules": "Módulos",
-      "note": "La IA no trabaja sola. Trabaja con el conocimiento de tu empresa, integrada con tus sistemas internos y con el respaldo de tu equipo."
+      "modules": "Módulos"
     }
   },
   "howItWorks": {
-    "eyebrow": "Cómo funciona Aurora",
+    "eyebrow": "Así funciona Aurora",
     "title": "De la idea a la IA operando en semanas, no años",
-    "description": "Un proceso probado para que tu empresa adopte IA sin fricciones ni riesgos.",
+    "description": "Cuatro pasos para ponerla en marcha y tres que se repiten cada día, siempre con nuestro equipo al lado.",
+    "phaseSetup": "Puesta en marcha",
+    "phaseRun": "Operación diaria",
     "diagnosis": {
       "title": "Diagnóstico de procesos",
       "description": "Mapeamos los flujos operativos de tu empresa e identificamos dónde la IA genera mayor impacto en el menor tiempo."
@@ -105,11 +107,23 @@
     },
     "integration": {
       "title": "Integración sin fricción",
-      "description": "Conectamos Aurora con tus sistemas actuales vía API: CRMs, ERPs, WhatsApp, correo, portales web y más."
+      "description": "Conectamos Aurora con tus sistemas actuales vía API: CRMs, ERPs, gestores documentales y bases de datos."
     },
-    "operation": {
-      "title": "Operación e iteración",
-      "description": "Los agentes operan 24/7, aprenden de cada interacción y el equipo Aurora monitorea el desempeño contigo."
+    "channels": {
+      "title": "Conexión de canales",
+      "description": "Activamos los canales donde ya atiendes a tus afiliados: sitio web, WhatsApp, correo o todos a la vez."
+    },
+    "assist": {
+      "title": "La IA atiende y guía",
+      "description": "Aurora responde preguntas, resuelve trámites, captura la información necesaria y clasifica cada conversación."
+    },
+    "handoff": {
+      "title": "Tu equipo toma el control",
+      "description": "Cuando un caso necesita criterio humano, la conversación pasa a tus asesores con todo el contexto listo."
+    },
+    "measure": {
+      "title": "Mides y mejoras",
+      "description": "Revisas volúmenes, temas frecuentes, calidad de respuesta y oportunidades de automatización en el panel."
     }
   },
   "modules": {

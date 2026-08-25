@@ -15,6 +15,9 @@ type FlowProps = {
   modules: string[];
 };
 
+/** Enlaza el `<ol>` con su titular visible. Fijo: el diagrama sale una vez. */
+const headingId = "recorrido-conversacion";
+
 /**
  * Recorrido de una conversación: cliente → canal → IA con el conocimiento de
  * la empresa → asesor humano o módulo.
@@ -29,9 +32,19 @@ type FlowProps = {
 export function ConversationFlow({ t, modules }: FlowProps) {
   return (
     <div className="mt-12 lg:mt-16">
+      <h3 id={headingId} className="text-h3 text-brand">
+        {t.title}
+      </h3>
+
+      {/* La tesis va antes del diagrama, no después: es lo que hay que tener
+          en la cabeza al recorrerlo. */}
+      <p className="mt-3 max-w-2xl text-body-lg text-ink-body">{t.intro}</p>
+
+      {/* `aria-labelledby` en vez de `aria-label`: el nombre accesible sale del
+          titular visible, así no hay dos textos que mantener sincronizados. */}
       <ol
-        aria-label={t.label}
-        className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center"
+        aria-labelledby={headingId}
+        className="mt-8 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center"
       >
         <FlowNode>
           <UserRound aria-hidden className="size-6 text-ink-subtle" />
@@ -106,10 +119,6 @@ export function ConversationFlow({ t, modules }: FlowProps) {
           </div>
         </li>
       </ol>
-
-      <p className="mt-8 rounded-card bg-surface-alt px-6 py-6 text-center text-body-lg font-semibold text-brand">
-        {t.note}
-      </p>
     </div>
   );
 }

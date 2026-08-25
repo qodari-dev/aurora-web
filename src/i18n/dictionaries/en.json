@@ -79,7 +79,8 @@
       "description": "Enterprise infrastructure with local regulatory compliance, end-to-end encryption and a guaranteed SLA."
     },
     "flow": {
-      "label": "How a conversation flows",
+      "title": "What happens when someone writes",
+      "intro": "The AI doesn't work alone: it answers with your company's knowledge, connected to your internal systems and with your team as backup.",
       "client": "Customer",
       "channels": "Channels",
       "channelWeb": "Web chat",
@@ -87,14 +88,15 @@
       "knowledge": "Your company's knowledge",
       "systems": "Integrations with your systems",
       "human": "Human agent",
-      "modules": "Modules",
-      "note": "The AI doesn't work alone. It works with your company's knowledge, integrated with your internal systems and with your team behind it."
+      "modules": "Modules"
     }
   },
   "howItWorks": {
-    "eyebrow": "How Aurora works",
+    "eyebrow": "This is how Aurora works",
     "title": "From idea to AI in production in weeks, not years",
-    "description": "A proven process so your company adopts AI without friction or risk.",
+    "description": "Four steps to get it running and three that repeat every day, with our team alongside.",
+    "phaseSetup": "Rollout",
+    "phaseRun": "Daily operation",
     "diagnosis": {
       "title": "Process diagnosis",
       "description": "We map your company's operational flows and identify where AI delivers the most impact in the least time."
@@ -105,11 +107,23 @@
     },
     "integration": {
       "title": "Frictionless integration",
-      "description": "We connect Aurora to your current systems via API: CRMs, ERPs, WhatsApp, email, web portals and more."
+      "description": "We connect Aurora to your current systems via API: CRMs, ERPs, document managers and databases."
     },
-    "operation": {
-      "title": "Operation and iteration",
-      "description": "The agents run 24/7, learn from every interaction and the Aurora team monitors performance with you."
+    "channels": {
+      "title": "Channel connection",
+      "description": "We switch on the channels you already use with your members: website, WhatsApp, email or all of them at once."
+    },
+    "assist": {
+      "title": "AI answers and guides",
+      "description": "Aurora answers questions, resolves procedures, captures the information needed and classifies every conversation."
+    },
+    "handoff": {
+      "title": "Your team takes over",
+      "description": "When a case needs human judgement, the conversation moves to your advisors with the full context ready."
+    },
+    "measure": {
+      "title": "You measure and improve",
+      "description": "Review volumes, frequent topics, answer quality and new automation opportunities from the dashboard."
     }
   },
   "modules": {
