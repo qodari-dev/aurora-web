@@ -8,6 +8,12 @@
     "customerService": "Customer service",
     "operations": "Operations",
     "marketing": "Marketing",
+    "solutions": "Solutions",
+    "howItWorks": "How it works",
+    "industries": "Industries",
+    "insights": "Analytics",
+    "security": "Security",
+    "faq": "FAQ",
     "cta": "Book a demo",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -19,6 +25,7 @@
   "footer": {
     "tagline": "Conversational AI agents that support customers, handle paperwork and automate collections, connected to the systems you already use.",
     "solutions": "Solutions",
+    "discover": "Discover Aurora",
     "contact": "Contact",
     "whatsapp": "Chat with us",
     "social": "Follow us",
@@ -234,16 +241,15 @@
   },
   "security": {
     "eyebrow": "Security",
-    "title": "Control, traceability and secure operation",
+    "titleLead": "Control, traceability and",
+    "titleHighlight": "secure operation",
     "description": "Aurora is built for companies that need to control who has access, which modules are active and how conversations are handled.",
     "items": [
-      "Users and roles",
+      "Roles and permissions per user",
       "Conversation history",
-      "Plan limits",
-      "Separation between AI and human support",
-      "Per-module permissions",
-      "Transfer to human agents",
-      "Control over contracted modules",
+      "Handover from AI to a human agent",
+      "Access permissions per module",
+      "Active modules under your contract",
       "Monthly usage monitoring"
     ]
   },

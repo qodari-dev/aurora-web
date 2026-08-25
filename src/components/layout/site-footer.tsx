@@ -12,9 +12,10 @@ import { Container } from "@/components/ui/container";
 import { NavLink } from "@/components/ui/nav-link";
 import {
   contactEmail,
+  footerNav,
   headerCta,
   legalLinks,
-  mainNav,
+  moduleTabs,
   socialLinks,
   whatsappHref,
 } from "@/config/navigation";
@@ -43,10 +44,16 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
   const dict = await getDictionary();
   const t = dict.footer;
 
-  const solutions: FooterLinkItem[] = mainNav.map((item) => ({
-    label: dict.nav[item.labelKey],
-    href: localizedHref(locale, item.href),
-  }));
+  const toLinks = (items: typeof moduleTabs): FooterLinkItem[] =>
+    items.map((item) => ({
+      label: dict.nav[item.labelKey],
+      href: localizedHref(locale, item.href),
+    }));
+
+  /* «Soluciones» son las pestañas de módulos y «Conoce Aurora» el resto de
+     secciones. El footer no repite el header: lo completa. */
+  const solutions = toLinks(moduleTabs);
+  const discover = toLinks(footerNav);
 
   const contact: FooterLinkItem[] = [
     {
@@ -81,9 +88,9 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
       />
 
       <Container className="py-12 lg:py-11">
-        <div className="grid gap-y-10 lg:grid-cols-[1fr_auto_auto] lg:gap-x-24 lg:gap-y-28">
+        <div className="grid gap-y-10 sm:grid-cols-3 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 lg:gap-y-28">
           {/* Marca: logo, descripción, redes e idioma */}
-          <div className="max-w-sm">
+          <div className="max-w-sm sm:col-span-3 lg:col-span-1">
             <Link href={`/${locale}`} aria-label={dict.nav.home}>
               <Image
                 src="/aurora-logo-white.png"
@@ -124,14 +131,15 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
           </div>
 
           <FooterColumn title={t.solutions} links={solutions} />
+          <FooterColumn title={t.discover} links={discover} />
           <FooterColumn title={t.contact} links={contact} />
 
           {/* Segunda fila: hereda las mismas columnas, así los enlaces legales
-              quedan alineados con «Soluciones» y «Contacto».
+              quedan alineados con las de arriba.
 
-              En móvil todo se apila y el copyright debe cerrar, después de los
-              enlaces legales; `order-last` lo mueve solo en esa disposición. */}
-          <p className="order-last text-body text-ink-inverse-muted lg:order-none lg:self-end">
+              Solo cuando todo se apila en una columna el copyright debe cerrar,
+              después de los enlaces legales; de ahí `max-sm:order-last`. */}
+          <p className="text-body text-ink-inverse-muted max-sm:order-last lg:self-end">
             {t.copyright.replace("{year}", String(new Date().getFullYear()))}
           </p>
 

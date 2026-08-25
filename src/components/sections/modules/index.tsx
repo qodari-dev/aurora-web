@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { headerCta, mainNav } from "@/config/navigation";
+import { headerCta, moduleTabs } from "@/config/navigation";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/routing";
@@ -25,8 +25,8 @@ type ModulesProps = {
  * «Módulos de Aurora»: reúne bajo pestañas lo que antes eran tres secciones
  * separadas (atención al cliente, operaciones y marketing).
  *
- * Las anclas salen de `mainNav` para que los enlaces del header y las pestañas
- * no puedan desincronizarse.
+ * Las anclas salen de `moduleTabs` para que las pestañas y los enlaces que
+ * apuntan a ellas desde el footer no puedan desincronizarse.
  */
 export async function Modules({ locale }: ModulesProps) {
   const dict = await getDictionary();
@@ -45,7 +45,7 @@ export async function Modules({ locale }: ModulesProps) {
     t.tabMarketing,
   ].map((label, index) => ({
     label,
-    anchor: mainNav[index].href.replace("#", ""),
+    anchor: moduleTabs[index].href.replace("#", ""),
     icon: icons[index],
   }));
 

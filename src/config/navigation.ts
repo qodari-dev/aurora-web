@@ -12,15 +12,46 @@ export type NavItem = {
   href: string;
 };
 
+/** CTA secundario del hero. La sección deriva su `id` de aquí. */
+export const howItWorksHref = "#como-funciona";
+
 /**
- * Los tres enlaces apuntan a las pestañas de «Módulos de Aurora». El orden
- * importa: la sección deriva de aquí el ancla de cada pestaña, así que ambos
- * no pueden desincronizarse.
+ * Pestañas de «Módulos de Aurora». La sección deriva de aquí el ancla de cada
+ * pestaña, así que el orden importa. El footer las ofrece como enlaces
+ * directos: son destinos útiles, pero los tres caen en la misma sección y por
+ * eso no ocupan el header.
  */
-export const mainNav: NavItem[] = [
+export const moduleTabs: NavItem[] = [
   { labelKey: "customerService", href: "#atencion-al-cliente" },
   { labelKey: "operations", href: "#operaciones" },
   { labelKey: "marketing", href: "#marketing" },
+];
+
+/**
+ * Enlaces del header: cuatro secciones distintas repartidas por la página, en
+ * el orden en que aparecen. Son las preguntas que trae quien llega — qué hace,
+ * cómo funciona, si sirve para lo mío, y las dudas sueltas.
+ *
+ * Cuatro es el techo: a 1024px cinco etiquetas dejan 25px de margen.
+ */
+export const mainNav: NavItem[] = [
+  { labelKey: "solutions", href: "#modulos" },
+  { labelKey: "howItWorks", href: howItWorksHref },
+  { labelKey: "industries", href: "#industrias" },
+  { labelKey: "faq", href: "#preguntas" },
+];
+
+/**
+ * Columna «Conoce Aurora» del footer. Cubre las secciones que el header deja
+ * fuera por espacio: el footer no tiene ese límite y es donde se espera
+ * encontrar el mapa completo.
+ */
+export const footerNav: NavItem[] = [
+  { labelKey: "howItWorks", href: howItWorksHref },
+  { labelKey: "insights", href: "#analiticas" },
+  { labelKey: "security", href: "#seguridad" },
+  { labelKey: "industries", href: "#industrias" },
+  { labelKey: "faq", href: "#preguntas" },
 ];
 
 /**
@@ -60,9 +91,6 @@ export const socialLinks = [
     icon: "whatsapp",
   },
 ] as const;
-
-/** CTA secundario del hero. La sección deriva su `id` de aquí. */
-export const howItWorksHref = "#como-funciona";
 
 /** Correo de contacto. No se traduce, así que no vive en los diccionarios. */
 export const contactEmail = "hello@linkaurora.com";

@@ -30,15 +30,19 @@ export async function SiteHeader({ locale }: SiteHeaderProps) {
       <Container className="flex h-header items-center justify-between gap-6">
         <Logo locale={locale} label={dict.nav.home} />
 
+        {/* `lg` y no `md`: a 768px las cuatro etiquetas necesitan 445px y solo
+            hay 355px, así que entre 768 y 1023 manda el menú desplegable.
+            `whitespace-nowrap` es el seguro — sin él una etiqueta larga se
+            parte en varias líneas y estira el header en vez de desbordar. */}
         <nav
           aria-label={dict.metadata.title}
-          className="hidden items-center gap-10 md:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
           {items.map((item) => (
             <NavLink
               key={item.href}
               href={item.href}
-              className="text-body text-ink transition-colors hover:text-accent"
+              className="text-body whitespace-nowrap text-ink transition-colors hover:text-accent"
             >
               {item.label}
             </NavLink>
@@ -46,7 +50,7 @@ export async function SiteHeader({ locale }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href={cta.href} size="lg" className="hidden md:inline-flex">
+          <Button href={cta.href} size="lg" className="hidden lg:inline-flex">
             {cta.label}
           </Button>
           <MobileNav

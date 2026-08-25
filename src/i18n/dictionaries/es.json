@@ -8,6 +8,12 @@
     "customerService": "Servicio al cliente",
     "operations": "Operaciones",
     "marketing": "Marketing",
+    "solutions": "Soluciones",
+    "howItWorks": "Cómo funciona",
+    "industries": "Industrias",
+    "insights": "Analíticas",
+    "security": "Seguridad",
+    "faq": "Preguntas",
     "cta": "Agenda un demo",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
@@ -19,6 +25,7 @@
   "footer": {
     "tagline": "Agentes de IA conversacional que atienden, gestionan trámites y automatizan la cobranza, conectados a los sistemas que ya usas.",
     "solutions": "Soluciones",
+    "discover": "Conoce Aurora",
     "contact": "Contacto",
     "whatsapp": "Chatea con nosotros",
     "social": "Síguenos",
@@ -234,16 +241,15 @@
   },
   "security": {
     "eyebrow": "Seguridad",
-    "title": "Control, trazabilidad y operación segura",
+    "titleLead": "Control, trazabilidad y",
+    "titleHighlight": "operación segura",
     "description": "Aurora está diseñada para empresas que necesitan controlar quién accede, qué módulos están activos y cómo se atienden las conversaciones.",
     "items": [
-      "Usuarios y roles",
+      "Roles y permisos por usuario",
       "Historial de conversaciones",
-      "Límites por plan",
-      "Separación entre IA y atención humana",
-      "Permisos por módulo",
-      "Transferencia a asesores",
-      "Control de módulos contratados",
+      "Traspaso de la IA a un asesor humano",
+      "Permisos de acceso por módulo",
+      "Módulos activos según tu contrato",
       "Monitoreo de uso mensual"
     ]
   },

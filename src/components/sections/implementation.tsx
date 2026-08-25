@@ -11,7 +11,9 @@ export async function Implementation() {
   const steps = [t.kickoff, t.setup, t.pilot, t.production];
 
   return (
-    <Section id="implementacion">
+    /* Banda azul: sin ella van tres secciones blancas seguidas (Seguridad,
+       Implementación y Preguntas), dos pantallas y media sin un corte. */
+    <Section id="implementacion" className="bg-surface-alt">
       <Eyebrow>{t.eyebrow}</Eyebrow>
 
       <h2 className="mt-5 text-h2 text-brand lg:text-h1">
@@ -29,10 +31,12 @@ export async function Implementation() {
         <ol className="flex flex-col gap-8">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-4">
-              {/* Decorativo: el orden ya lo comunica el `<ol>`. */}
+              {/* Decorativo: el orden ya lo comunica el `<ol>`.
+                  Relleno sólido, no el tinte pálido: sobre la banda azul
+                  quedaría a 1.11:1 y no se vería el círculo. */}
               <span
                 aria-hidden
-                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-pill bg-tint-blue-bg text-body-sm font-semibold text-tint-blue-fg"
+                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-pill bg-highlight text-body-sm font-semibold text-ink-inverse"
               >
                 {index + 1}
               </span>
@@ -48,7 +52,9 @@ export async function Implementation() {
           ))}
         </ol>
 
-        <div className="rounded-card border border-border p-6 lg:p-8">
+        {/* Mismo tratamiento que las tarjetas de Industrias y Cómo funciona
+            sobre esta banda: relleno blanco y sombra en lugar de contorno. */}
+        <div className="rounded-card bg-surface p-6 shadow-card lg:p-8">
           <div className="flex items-center gap-4">
             {/* El logotipo es un círculo verde con el glifo en blanco; el icono
                 por sí solo es únicamente el glifo. */}
