@@ -12,10 +12,13 @@ export type NavItem = {
   href: string;
 };
 
+/**
+ * Los tres enlaces apuntan a las pestañas de «Módulos de Aurora». El orden
+ * importa: la sección deriva de aquí el ancla de cada pestaña, así que ambos
+ * no pueden desincronizarse.
+ */
 export const mainNav: NavItem[] = [
-  /* Apunta a «Convierte conversaciones en crecimiento empresarial», que es la
-     sección donde están las tarjetas de servicio al cliente y PQRS. */
-  { labelKey: "customerService", href: "#crecimiento" },
+  { labelKey: "customerService", href: "#atencion-al-cliente" },
   { labelKey: "operations", href: "#operaciones" },
   { labelKey: "marketing", href: "#marketing" },
 ];
@@ -57,6 +60,9 @@ export const socialLinks = [
     icon: "whatsapp",
   },
 ] as const;
+
+/** CTA secundario del hero. La sección deriva su `id` de aquí. */
+export const howItWorksHref = "#como-funciona";
 
 /** Correo de contacto. No se traduce, así que no vive en los diccionarios. */
 export const contactEmail = "hello@linkaurora.com";

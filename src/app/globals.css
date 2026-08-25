@@ -20,6 +20,22 @@
   --color-accent-hover: #007ab3;
   --color-accent-soft: #e6f4fc;
 
+  /* Azul destacado de titulares (más índigo que `accent`, que tira a cian). */
+  --color-highlight: #1668e3;
+
+  /* Verde de marca de WhatsApp. Fijo: es de un tercero, no de Aurora. */
+  --color-whatsapp: #25d366;
+
+  /* --- Color: tintes de iconografía --------------------------------------
+     Parejas fondo/símbolo para los recuadros de icono. Son decorativos: dan
+     variedad entre tarjetas, no codifican significado. */
+  --color-tint-blue-bg: #e3edfd;
+  --color-tint-blue-fg: #1668e3;
+  --color-tint-teal-bg: #d8f5ee;
+  --color-tint-teal-fg: #0fa896;
+  --color-tint-violet-bg: #f3e6fb;
+  --color-tint-violet-fg: #9333ea;
+
   /* --- Color: texto ------------------------------------------------------
      Los titulares usan `text-brand` (#021F42), el mismo navy de la marca. */
   --color-ink: #000000; /* links del header */
@@ -50,6 +66,18 @@
 
   /* --- Tipografía ------------------------------------------------------- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Color: bloque de código -------------------------------------------
+     Tema de sintaxis. El fondo es el navy de marca (`bg-brand` en el
+     componente), no un azul propio: unifica el bloque con las demás
+     superficies oscuras del sitio y da contraste suficiente para que todos
+     los colores de abajo pasen WCAG AA sobre él. */
+  --color-code-text: #e8f5ff;
+  --color-code-keyword: #a674e8;
+  --color-code-string: #4ade80;
+  --color-code-property: #fb923c;
+  --color-code-comment: #4ade80;
 
   --text-display: 4rem; /* 64px — hero */
   --text-display--line-height: 1.05;
@@ -74,6 +102,12 @@
   --text-h4: 1.25rem; /* 20px — títulos de card */
   --text-h4--line-height: 1.4;
   --text-h4--font-weight: 600;
+
+  /* Entradilla: frase destacada que acompaña a un titular. No es un nivel de
+     encabezado, por eso va en peso normal y fuera de la serie `h*`. */
+  --text-lead: 1.875rem; /* 30px */
+  --text-lead--line-height: 1.35;
+  --text-lead--font-weight: 400;
 
   --text-body-lg: 1.125rem; /* 18px */
   --text-body-lg--line-height: 1.6;

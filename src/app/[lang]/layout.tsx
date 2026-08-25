@@ -1,6 +1,6 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import "../globals.css";
@@ -25,6 +25,16 @@ import AuroraWidget from "@/components/aurora-widget";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+/* Solo para el bloque de código de «Los datos ya son tuyos». Un peso y el
+   subconjunto latino: la pieza está muy por debajo del pliegue, así que no
+   compite con la carga inicial. */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -99,7 +109,10 @@ export default async function RootLayout({
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang={lang}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-surface text-ink">
         <AuroraWidget />
         <SiteHeader locale={lang} />

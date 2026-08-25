@@ -10,8 +10,10 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-brand text-ink-inverse hover:bg-brand-hover",
+  /* El contorno usa el navy de marca a baja opacidad, no un gris neutro: así
+     se lee como un botón y no como el borde de una tarjeta. */
   secondary:
-    "bg-surface text-ink border border-border-strong hover:bg-surface-muted",
+    "bg-surface text-ink border border-brand/40 hover:bg-surface-muted",
   ghost: "text-ink hover:bg-surface-muted",
 };
 

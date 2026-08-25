@@ -2,10 +2,15 @@ import { ClosingCta } from "@/components/sections/closing-cta";
 import { CustomerService } from "@/components/sections/customer-service";
 import { Data } from "@/components/sections/data";
 import { ExploreAurora } from "@/components/sections/explore-aurora";
-import { Growth } from "@/components/sections/growth";
+import { Faq } from "@/components/sections/faq";
+import { HowItWorks } from "@/components/sections/how-it-works";
+import { Implementation } from "@/components/sections/implementation";
+import { Industries } from "@/components/sections/industries";
+import { Modules } from "@/components/sections/modules";
+import { Security } from "@/components/sections/security";
 import { Insights } from "@/components/sections/insights";
-import { Marketing } from "@/components/sections/marketing";
-import { Workflows } from "@/components/sections/workflows";
+import { Stats } from "@/components/sections/stats";
+import { WhyAurora } from "@/components/sections/why-aurora";
 import { isLocale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 
@@ -21,14 +26,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <CustomerService locale={lang} />
+      <Stats />
       <ExploreAurora />
-      <Growth />
-      <Workflows />
-      <Marketing />
-      <Insights />
+      <WhyAurora />
+      <HowItWorks />
       <Data />
+      <Modules locale={lang} />
+      <Insights />
+      <Industries />
+      <Security />
+      <Implementation />
+      <Faq />
       <ClosingCta locale={lang} />
-      {/* TODO: <Operations /> — destino del enlace `#operaciones` del header */}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { BadgeCheck, CircleDollarSign, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -19,7 +20,15 @@ export async function Insights() {
 
   return (
     <Section id="analiticas" className="bg-surface-alt">
-      <h2 className="max-w-[15em] text-h2 text-brand lg:text-h1">{t.title}</h2>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+
+      {/* El resalte va en un `span` de bloque: fuerza el salto del diseño sin
+          depender de dónde caiga el ajuste automático. */}
+      <h2 className="mt-5 text-h2 text-brand lg:text-h1">
+        {t.titleLead}{" "}
+        <span className="block text-highlight">{t.titleHighlight}</span>
+      </h2>
+
       <p className="mt-5 max-w-xl text-body-lg text-ink-body">
         {t.description}
       </p>

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
-import { headerCta } from "@/config/navigation";
+import { headerCta, howItWorksHref } from "@/config/navigation";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/routing";
@@ -33,13 +33,15 @@ export async function CustomerService({ locale }: CustomerServiceProps) {
         />
       }
     >
-      {/* Titular + descripción */}
-      <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-        {/* `max-w` en `em` escala con el tamaño de fuente y mantiene el
-            salto de línea del diseño ("Impulsando el / servicio al cliente"). */}
-        <h2 className="max-w-[10em] text-h2 text-brand lg:text-h1">
-          {t.title}
-        </h2>
+      {/* Titular + descripción. Es el `h1` de la página: el titular principal
+          de la landing, y hasta ahora no había ninguno. */}
+      {/* La columna del titular es más ancha que la de la descripción: a 48px
+          necesita ~700px para partir en dos líneas como el diseño. */}
+      <div className="grid gap-6 lg:grid-cols-[1.8fr_1fr] lg:gap-10">
+        <div>
+          <h1 className="text-h2 text-brand lg:text-h1">{t.title}</h1>
+          <p className="mt-4 text-body-lg text-ink-body">{t.subtitle}</p>
+        </div>
         <p className="text-body-lg text-ink-body lg:pt-2">{t.description}</p>
       </div>
 
@@ -85,13 +87,18 @@ export async function CustomerService({ locale }: CustomerServiceProps) {
         </Card>
       </div>
 
-      <Button
-        href={localizedHref(locale, headerCta.href)}
-        size="lg"
-        className="mt-12"
-      >
-        {t.cta}
-      </Button>
+      <div className="mt-12 flex flex-wrap items-center gap-4">
+        <Button href={localizedHref(locale, headerCta.href)} size="lg">
+          {t.cta}
+        </Button>
+        <Button
+          href={localizedHref(locale, howItWorksHref)}
+          variant="secondary"
+          size="lg"
+        >
+          {t.secondaryCta}
+        </Button>
+      </div>
     </Section>
   );
 }

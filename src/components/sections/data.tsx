@@ -1,51 +1,51 @@
-import Image from "next/image";
-
+import {
+  CodeBlock,
+  Comment,
+  Fn,
+  Keyword,
+  Prop,
+  Str,
+} from "@/components/ui/code-block";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { getDictionary } from "@/i18n/dictionaries";
 
-/**
- * Assets en `public/section7/`. La imagen es una sola pieza (isotipo, tarjetas
- * de código y conectores) y no lleva texto traducible, así que se comparte
- * entre idiomas; solo el `alt` sale del diccionario.
- */
 export async function Data() {
   const { data: t } = await getDictionary();
 
   return (
-    <Section
-      id="datos"
-      bleed={
-        /* El diagrama sangra más ancho que el contenedor de texto, como en el
-           diseño. El propio PNG trae el margen transparente alrededor. */
-        <Image
-          src="/section7/image.png"
-          alt={t.imageAlt}
-          width={4320}
-          height={1569}
-          sizes="100vw"
-          className="mx-auto mt-12 h-auto w-full max-w-[1600px] lg:mt-16"
-        />
-      }
-      background={
-        <Image
-          src="/section7/bg.png"
-          alt=""
-          aria-hidden
-          fill
-          priority
-          /* `sizes` deliberadamente por debajo del tamaño real: la imagen es un
-             degradado difuso, así que se sirve a menor resolución sin que se
-             note. Con `100vw` el navegador pedía 3840px = 542 KB; así son ~122 KB. */
-          sizes="40vw"
-          className="-z-10 object-cover"
-        />
-      }
-    >
-      {/* Columnas asimétricas: el titular necesita más ancho que la
-          descripción para partir en dos líneas, como en el diseño. */}
-      <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
-        <h2 className="text-h2 text-brand lg:text-h1">{t.title}</h2>
-        <p className="text-body-lg text-ink-body lg:pt-2">{t.description}</p>
+    <Section id="datos">
+      <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
+
+          {/* El resalte va en un `span` de bloque: fuerza el salto tras la coma
+              y deja que el resto fluya en la columna, como en el diseño. */}
+          <h2 className="mt-5 text-h2 text-brand lg:text-h1">
+            {t.titleLead}{" "}
+            <span className="block text-highlight">{t.titleHighlight}</span>
+          </h2>
+
+          <p className="mt-6 text-body-lg text-ink-body">{t.description}</p>
+          <p className="mt-5 text-body-lg text-ink-body">{t.description2}</p>
+        </div>
+
+        <CodeBlock filename="aurora-api.js" label={t.codeLabel}>
+          <Keyword>import</Keyword> AuroraResponse <Keyword>from</Keyword>{" "}
+          <Str>&quot;@aurora/core&quot;</Str>;{"\n"}
+          <Keyword>const</Keyword> agent = <Fn>AuroraAgent</Fn>({"{"}
+          {"\n"}
+          {"    "}
+          <Prop>knowledge</Prop>: <Str>&quot;ReglamentoDocumento&quot;</Str>,
+          {"\n"}
+          {"    "}
+          <Prop>channel</Prop>: <Str>&quot;WhatsApp&quot;</Str>,{"\n"}
+          {"    "}
+          <Prop>fallback</Prop>: <Str>&quot;human_agent&quot;</Str>,{"\n"}
+          {"}"});{"\n"}
+          <Keyword>await</Keyword> agent.<Fn>deploy</Fn>();{"\n"}
+          <Comment>{`// ✓ ${t.codeComment}`}</Comment>
+        </CodeBlock>
       </div>
     </Section>
   );

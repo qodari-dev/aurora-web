@@ -12,7 +12,17 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       // Tamaños de fuente (`--text-*`)
-      text: ["display", "h1", "h2", "h3", "h4", "body-lg", "body", "body-sm"],
+      text: [
+        "display",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "lead",
+        "body-lg",
+        "body",
+        "body-sm",
+      ],
       // Colores (`--color-*`)
       color: [
         "brand",
@@ -22,6 +32,19 @@ const twMerge = extendTailwindMerge({
         "accent",
         "accent-hover",
         "accent-soft",
+        "highlight",
+        "whatsapp",
+        "code-text",
+        "code-keyword",
+        "code-string",
+        "code-property",
+        "code-comment",
+        "tint-blue-bg",
+        "tint-blue-fg",
+        "tint-teal-bg",
+        "tint-teal-fg",
+        "tint-violet-bg",
+        "tint-violet-fg",
         "ink",
         "ink-body",
         "ink-muted",

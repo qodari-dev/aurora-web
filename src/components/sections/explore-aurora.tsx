@@ -36,7 +36,7 @@ export async function ExploreAurora() {
         className="mx-auto h-8 w-8"
       />
       <h2 className="mt-4 text-h3 text-ink-inverse lg:text-h2">{t.title}</h2>
-      <p className="mx-auto mt-4 max-w-3xl text-h4 font-normal text-balance text-ink-inverse-muted">
+      <p className="mx-auto mt-4 max-w-4xl text-h4 font-normal text-balance text-ink-inverse-muted lg:text-lead">
         {t.subtitle}
       </p>
     </Section>

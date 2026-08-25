@@ -25,9 +25,11 @@
     "copyright": "{year} Aurora. All rights reserved."
   },
   "customerService": {
-    "title": "Powering customer service",
-    "description": "Aurora deploys conversational AI agents to answer questions, escalate requests and automate processes. Leading the era of collaborative work with AI — everything that used to take a full team now happens in a single conversation.",
+    "title": "We are the technology engine driving AI adoption",
+    "subtitle": "Built for Colombia's Cajas de Compensación",
+    "description": "We turn traditional operations into an agile, efficient and scalable ecosystem. Now your team can focus on growing, innovating and building the future of the business.",
     "cta": "Book a demo",
+    "secondaryCta": "See how it works",
     "panel": {
       "title": "One single experience",
       "description": "From custom agent modules and knowledge base integrations to workflow design, connect your existing tools with ease and oversee your entire hybrid workforce—AI and human—in one place.",
@@ -41,6 +43,85 @@
       "imageAlt": "An Aurora agent looking up documents and an API to reply over WhatsApp"
     }
   },
+  "stats": {
+    "productivity": {
+      "value": "4.5x",
+      "label": "More team productivity"
+    },
+    "tasks": {
+      "value": "70%",
+      "label": "Fewer repetitive tasks"
+    },
+    "savings": {
+      "value": "$23.4M COP",
+      "label": "Average annual savings"
+    },
+    "availability": {
+      "value": "24/7",
+      "label": "Autonomous AI operation"
+    }
+  },
+  "whyAurora": {
+    "eyebrow": "Why Aurora",
+    "titleLead": "AI that genuinely",
+    "titleHighlight": "transforms your business",
+    "description": "We don't just automate tasks. We build your company's intelligent digital system.",
+    "autonomous": {
+      "title": "Autonomous operation",
+      "description": "AI agents configured to fit your company, removing repetitive tasks and speeding up every process."
+    },
+    "realtime": {
+      "title": "Real-time intelligence",
+      "description": "Dashboards and predictive analytics so leaders decide on data, not intuition."
+    },
+    "secure": {
+      "title": "Secure and scalable",
+      "description": "Enterprise infrastructure with local regulatory compliance, end-to-end encryption and a guaranteed SLA."
+    },
+    "flow": {
+      "label": "How a conversation flows",
+      "client": "Customer",
+      "channels": "Channels",
+      "channelWeb": "Web chat",
+      "ai": "Aurora AI",
+      "knowledge": "Your company's knowledge",
+      "systems": "Integrations with your systems",
+      "human": "Human agent",
+      "modules": "Modules",
+      "note": "The AI doesn't work alone. It works with your company's knowledge, integrated with your internal systems and with your team behind it."
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How Aurora works",
+    "title": "From idea to AI in production in weeks, not years",
+    "description": "A proven process so your company adopts AI without friction or risk.",
+    "diagnosis": {
+      "title": "Process diagnosis",
+      "description": "We map your company's operational flows and identify where AI delivers the most impact in the least time."
+    },
+    "setup": {
+      "title": "Tailored configuration",
+      "description": "We train and configure the agents with your organisation's knowledge, tone and specific rules."
+    },
+    "integration": {
+      "title": "Frictionless integration",
+      "description": "We connect Aurora to your current systems via API: CRMs, ERPs, WhatsApp, email, web portals and more."
+    },
+    "operation": {
+      "title": "Operation and iteration",
+      "description": "The agents run 24/7, learn from every interaction and the Aurora team monitors performance with you."
+    }
+  },
+  "modules": {
+    "eyebrow": "Aurora modules",
+    "titleLead": "One platform,",
+    "titleHighlight": "your entire operation",
+    "description": "Turn on only the modules your operation needs and combine specialised solutions to automate processes, optimise resources and scale without limits. Choose among our modules and build a solution tailored to your company, with the flexibility to add new capabilities as your operation grows.",
+    "tabCustomerService": "Customer service",
+    "tabOperations": "Operations",
+    "tabMarketing": "Marketing and sales",
+    "cta": "See a demo"
+  },
   "growth": {
     "title": "Turn conversations into business growth",
     "description": "Cut operating costs, remove repetitive tasks and let your team focus on high-impact initiatives.",
@@ -51,7 +132,7 @@
       "imageAlt": "A person chats from their phone with an Aurora agent that verifies their identity"
     },
     "pqrs": {
-      "title": "Requests and complaints",
+      "title": "Support tickets",
       "description": "Handle requests, complaints and claims end to end: gather details in a single chat, apply security filters, notify the user of updates and measure historical performance.",
       "image": "/section3/PQRS-en.png",
       "imageAlt": "An Aurora agent files a claim and returns the case number and resolution deadline"
@@ -108,8 +189,79 @@
       "imageAlt": "Purchase tracking over WhatsApp with the cart created, the order ready and the shipment pending confirmation"
     }
   },
+  "industries": {
+    "eyebrow": "Industries",
+    "title": "Aurora adapts to your industry",
+    "description": "Not a generic chatbot. A platform implemented for your operation.",
+    "compensationFunds": {
+      "title": "Compensation funds",
+      "description": "Certificates, memberships and enquiries 24/7 with no queues."
+    },
+    "health": {
+      "title": "Health and insurance",
+      "description": "Automated service authorisation and policy management."
+    },
+    "financial": {
+      "title": "Financial services",
+      "description": "Transactional and commercial support with full traceability."
+    },
+    "retail": {
+      "title": "Retail",
+      "description": "After-sales support, order tracking and cart recovery."
+    },
+    "education": {
+      "title": "Education",
+      "description": "Enrolment, academic enquiries and student support."
+    },
+    "services": {
+      "title": "Service companies",
+      "description": "Customer management, scheduling and fast invoicing."
+    }
+  },
+  "security": {
+    "eyebrow": "Security",
+    "title": "Control, traceability and secure operation",
+    "description": "Aurora is built for companies that need to control who has access, which modules are active and how conversations are handled.",
+    "items": [
+      "Users and roles",
+      "Conversation history",
+      "Plan limits",
+      "Separation between AI and human support",
+      "Per-module permissions",
+      "Transfer to human agents",
+      "Control over contracted modules",
+      "Monthly usage monitoring"
+    ]
+  },
+  "implementation": {
+    "eyebrow": "Implementation",
+    "titleLead": "We implement Aurora",
+    "titleHighlight": "with you",
+    "description": "We don't leave you alone with the technology. An Aurora team walks you through every stage: from gathering your information to AI running in production.",
+    "kickoff": {
+      "title": "Kickoff and diagnosis",
+      "description": "We define objectives, critical processes and knowledge sources."
+    },
+    "setup": {
+      "title": "Configuration and training",
+      "description": "We train the agents with your information and connect the systems."
+    },
+    "pilot": {
+      "title": "Pilot testing",
+      "description": "We launch on a controlled channel and fine-tune with real data."
+    },
+    "production": {
+      "title": "Production and continuous improvement",
+      "description": "We run, monitor and optimise alongside your team."
+    },
+    "ctaTitle": "Ready to start?",
+    "ctaSubtitle": "Talk to an Aurora specialist today",
+    "cta": "Book a free call"
+  },
   "insights": {
-    "title": "Raise your AI's performance with intelligent insight",
+    "eyebrow": "Business intelligence",
+    "titleLead": "Raise performance with",
+    "titleHighlight": "real-time data",
     "description": "AI conversations monitored end to end for real-time business decisions.",
     "testing": {
       "title": "Testing and statistics",
@@ -135,13 +287,60 @@
     }
   },
   "data": {
-    "title": "The data is already yours, Aurora puts it to work",
-    "description": "We pull verified data from your core systems via API to build custom calls for every operational need. Automate the heavy lifting and let your team focus on what matters most.",
-    "imageAlt": "Aurora connected by API to two code snippets importing its responses and knowledge libraries"
+    "eyebrow": "Full integration",
+    "titleLead": "The data is already yours,",
+    "titleHighlight": "Aurora puts it to work",
+    "description": "We pull verified data from your core systems via API to build custom calls for every operational need.",
+    "description2": "Automate the heavy lifting and let your team focus on what matters most.",
+    "codeLabel": "Code example: an Aurora agent configured with a knowledge base, a WhatsApp channel and human fallback, deployed with a single call",
+    "codeComment": "Agent in production"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "titleLead": "What people usually",
+    "titleHighlight": "ask us",
+    "description": "If your question isn't here, message us and we'll answer the same day.",
+    "items": [
+      {
+        "question": "Does Aurora replace my team?",
+        "answer": "No. Aurora automates repetitive support and helps organise the operation, but your team can step in whenever a case calls for it."
+      },
+      {
+        "question": "Will the AI answer anything at all?",
+        "answer": "It shouldn't. The AI is configured to answer from your company's knowledge and to escalate when it doesn't have enough information."
+      },
+      {
+        "question": "Can I use WhatsApp?",
+        "answer": "Yes. Aurora can connect to the WhatsApp Business Platform using the client's own account."
+      },
+      {
+        "question": "Are WhatsApp costs included?",
+        "answer": "No. Costs from Meta, WhatsApp, message templates and external services are paid directly by the client."
+      },
+      {
+        "question": "Can I start with web chat only?",
+        "answer": "Yes. You can start with web chat and add WhatsApp or other modules later."
+      },
+      {
+        "question": "Can I add scheduling, collections or marketing later?",
+        "answer": "Yes. Aurora is modular and lets you turn on extra features as your operation needs them."
+      },
+      {
+        "question": "Can I integrate it with my systems?",
+        "answer": "Yes, depending on the system and the scope. Integrations are assessed case by case."
+      },
+      {
+        "question": "Is there an initial setup?",
+        "answer": "Yes. Setup covers configuration, initial knowledge, channels, training and testing."
+      }
+    ]
   },
   "closingCta": {
-    "title": "Discover how AI agents transform communications and drive growth in real time.",
-    "cta": "Book a demo"
+    "titleLead": "Discover how AI agents",
+    "titleHighlight": "transform your operation",
+    "description": "Book a personalised demo and show us your operation. We'll show you exactly where Aurora creates value in your company.",
+    "cta": "Book a demo",
+    "whatsappCta": "Message us on WhatsApp"
   },
   "exploreAurora": {
     "title": "Explore Aurora",
