@@ -365,5 +365,13 @@
   "exploreAurora": {
     "title": "Explora Aurora",
     "subtitle": "Automatiza la operación. Libera el talento. Impulsa el negocio."
+  },
+  "consent": {
+    "title": "Cookies analíticas",
+    "description": "Usamos analítica para entender cómo se navega el sitio y mejorarlo. No se activa nada hasta que decidas. Más detalles en la",
+    "policy": "política de privacidad",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "preferences": "Preferencias de cookies"
   }
 }

@@ -2,6 +2,7 @@ import { CalendarDays, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { CookiePreferencesLink } from "@/components/consent/cookie-preferences-link";
 import { LanguageMenu } from "@/components/layout/language-menu";
 import {
   LinkedinIcon,
@@ -152,6 +153,12 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
               {dict.nav[item.labelKey]}
             </FooterLink>
           ))}
+
+          {/* Botón y no enlace: no navega a ninguna parte, reabre el aviso. */}
+          <CookiePreferencesLink
+            label={dict.consent.preferences}
+            className="text-left text-body text-ink-inverse transition-opacity hover:opacity-75 lg:self-end"
+          />
         </div>
       </Container>
     </footer>

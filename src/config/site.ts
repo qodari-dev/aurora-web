@@ -31,6 +31,37 @@ export const googleAnalyticsId =
   process.env.NEXT_PUBLIC_GA_ID ??
   (process.env.NODE_ENV === "production" ? GA_MEASUREMENT_ID : undefined);
 
+/** ID de proyecto de Microsoft Clarity. Tampoco es un secreto. */
+const CLARITY_PROJECT_ID = "y8hm20z2zl";
+
+/**
+ * Mapas de calor, mapas de scroll y grabación de sesiones.
+ *
+ * Mismo criterio que GA4: solo en producción, y `NEXT_PUBLIC_CLARITY_ID` lo
+ * sobrescribe —con la cadena vacía se apaga, útil en despliegues de preview—.
+ * La carga la decide el consentimiento, no esta constante.
+ */
+export const clarityProjectId =
+  process.env.NEXT_PUBLIC_CLARITY_ID ??
+  (process.env.NODE_ENV === "production" ? CLARITY_PROJECT_ID : undefined);
+
+/** Token de Cloudflare Web Analytics. Público: viaja en el HTML. */
+const CLOUDFLARE_ANALYTICS_TOKEN = "2e2956e508f24cab8bb3f315d00b5620";
+
+/**
+ * Recuento de visitas de Cloudflare.
+ *
+ * A diferencia de GA4 y Clarity, este no queda sujeto al consentimiento: no
+ * escribe cookies ni almacenamiento y no identifica a nadie entre visitas, así
+ * que no trata datos personales. Es lo que permite saber cuánto tráfico llega
+ * también de quien ignora el aviso.
+ */
+export const cloudflareAnalyticsToken =
+  process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ??
+  (process.env.NODE_ENV === "production"
+    ? CLOUDFLARE_ANALYTICS_TOKEN
+    : undefined);
+
 /**
  * Token de Search Console. Solo hace falta si se verifica con la etiqueta
  * HTML; si se verifica el dominio por DNS, se puede dejar sin definir.

@@ -1,13 +1,18 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 
 import "../globals.css";
 
+import { Analytics } from "@/components/consent/analytics";
+import { ConsentBanner } from "@/components/consent/consent-banner";
+import { ConsentProvider } from "@/components/consent/consent-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import {
+  clarityProjectId,
+  cloudflareAnalyticsToken,
   googleAnalyticsId,
   googleSiteVerification,
   openGraphImage,
@@ -20,6 +25,7 @@ import {
   openGraphLocales,
 } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { localizedHref } from "@/i18n/routing";
 import AuroraWidget from "@/components/aurora-widget";
 
 const inter = Inter({
@@ -108,18 +114,44 @@ export default async function RootLayout({
 
   if (!isLocale(lang)) notFound();
 
+  const dict = await getDictionary();
+
   return (
     <html
       lang={lang}
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface text-ink">
-        <AuroraWidget />
-        <SiteHeader locale={lang} />
-        <main className="flex-1">{children}</main>
-        <SiteFooter locale={lang} />
+        {/* Envuelve toda la página: el banner, el enlace de preferencias del
+            footer y la analítica comparten un único estado. */}
+        <ConsentProvider>
+          <AuroraWidget />
+          <SiteHeader locale={lang} />
+          <main className="flex-1">{children}</main>
+          <SiteFooter locale={lang} />
+
+          <ConsentBanner
+            labels={dict.consent}
+            policyHref={localizedHref(lang, "/privacidad")}
+          />
+          <Analytics gaId={googleAnalyticsId} clarityId={clarityProjectId} />
+        </ConsentProvider>
+
+        {/* Fuera del `ConsentProvider` a propósito: cuenta visitas de forma
+            agregada, sin cookies ni identificadores, así que no depende del
+            consentimiento. Es la única métrica que también recoge a quien
+            ignora el aviso. */}
+        {cloudflareAnalyticsToken && (
+          <Script
+            id="cloudflare-analytics"
+            strategy="afterInteractive"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({
+              token: cloudflareAnalyticsToken,
+            })}
+          />
+        )}
       </body>
-      {googleAnalyticsId && <GoogleAnalytics gaId={googleAnalyticsId} />}
     </html>
   );
 }

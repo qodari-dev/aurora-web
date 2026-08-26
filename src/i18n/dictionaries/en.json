@@ -365,5 +365,13 @@
   "exploreAurora": {
     "title": "Explore Aurora",
     "subtitle": "Automate the operation. Free up your talent. Grow the business."
+  },
+  "consent": {
+    "title": "Analytics cookies",
+    "description": "We use analytics to understand how the site is used and improve it. Nothing runs until you decide. More detail in our",
+    "policy": "privacy policy",
+    "accept": "Accept",
+    "reject": "Reject",
+    "preferences": "Cookie preferences"
   }
 }
