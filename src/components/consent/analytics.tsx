@@ -27,16 +27,24 @@ export function Analytics({ gaId, clarityId }: AnalyticsProps) {
     <>
       {gaId && <GoogleAnalytics gaId={gaId} />}
 
-      {/* La URL del tag es el script; el fragmento que da Clarity solo es un
-          cargador asíncrono con una cola de comandos que aquí no se usa.
+      {/* Fragmento oficial de Clarity, no un `<Script src>` a secas.
+          La primera línea define `window.clarity` como función-cola antes de
+          pedir el tag, y el tag la necesita para arrancar: sin ella lanza
+          «a[c] is not a function» y no llega a abrir sesión.
+
           `afterInteractive` lo deja fuera de la carga inicial: son mapas de
           calor, no deben competir con el contenido. */}
+      {/* El `id` no puede ser «clarity»: un elemento con ese id pasa a ser
+          `window.clarity` por el acceso por nombre del DOM, el `||` del
+          arranque lo da por bueno y nunca crea la función-cola. */}
       {clarityId && (
-        <Script
-          id="clarity"
-          strategy="afterInteractive"
-          src={`https://www.clarity.ms/tag/${clarityId}`}
-        />
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window,document,"clarity","script",${JSON.stringify(clarityId)});`}
+        </Script>
       )}
     </>
   );
