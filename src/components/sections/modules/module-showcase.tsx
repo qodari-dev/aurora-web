@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Titular } from "@/components/ui/titular";
 import { VideoPlayer } from "@/components/ui/video-player";
@@ -36,14 +36,42 @@ export function ModuleShowcase({
   labels,
 }: ModuleShowcaseProps) {
   const [selected, setSelected] = useState<ModuleId>(initial);
-  /* El primer módulo se queda en el póster: nadie ha pedido todavía un video
-     de 5 MB. A partir del primer cambio, el visitante ya dijo que quiere
-     verlos, así que el siguiente arranca solo y en bucle. */
-  const [hasChosen, setHasChosen] = useState(false);
 
+  /*
+   * Los videos se reproducen solos, en silencio y en bucle, pero no desde la
+   * carga de la página: arrancan cuando la sección entra en pantalla. Son
+   * 5 MB por módulo, y quien nunca baja hasta aquí no tiene por qué pagarlos.
+   * A partir de ahí cada cambio de módulo sigue reproduciendo solo.
+   */
+  const [autoPlay, setAutoPlay] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = stage.current;
+    if (autoPlay || !node) return;
+
+    /* Quien pide menos movimiento se queda con el póster y su botón de play;
+       un video en bucle es justo lo que esa preferencia evita. */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setAutoPlay(true);
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [autoPlay]);
+
+  /* Elegir módulo es un gesto explícito: a partir de aquí se reproduce solo
+     aunque la sección aún no hubiera llegado al umbral. */
   const choose = (id: ModuleId) => {
     setSelected(id);
-    setHasChosen(true);
+    setAutoPlay(true);
   };
 
   const index = Math.max(
@@ -101,16 +129,18 @@ export function ModuleShowcase({
 
       {/* `key`: al cambiar de módulo se monta un reproductor nuevo, así el
           video anterior se detiene y el nuevo empieza desde el principio. */}
-      <VideoPlayer
-        key={current.id}
-        autoPlay={hasChosen}
-        src={current.video}
-        poster={current.poster}
-        posterAlt={current.posterAlt}
-        duration={current.duration}
-        playLabel={labels.play}
-        playAriaLabel={current.playAriaLabel}
-      />
+      <div ref={stage}>
+        <VideoPlayer
+          key={current.id}
+          autoPlay={autoPlay}
+          src={current.video}
+          poster={current.poster}
+          posterAlt={current.posterAlt}
+          duration={current.duration}
+          playLabel={labels.play}
+          playAriaLabel={current.playAriaLabel}
+        />
+      </div>
 
       <div
         aria-live="polite"

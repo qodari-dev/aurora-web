@@ -19,11 +19,10 @@ type VideoPlayerProps = {
   /** Pie de foto opcional, en el paréntesis de la marca. */
   caption?: string;
   /**
-   * Arranca ya reproduciendo, en silencio y en bucle. Solo se usa cuando el
-   * visitante acaba de pedir otro video —al cambiar de módulo—, nunca en la
-   * primera carga: el navegador exige silencio para autoreproducir, y
-   * descargar 5 MB que nadie ha pedido sería cobrarle la visita a quien pasa
-   * de largo.
+   * Reproduce en silencio y en bucle, sin esperar al botón. Quien lo activa
+   * decide cuándo: en los módulos, al llegar la sección a la pantalla o al
+   * cambiar de módulo. Silencio porque el navegador no autoreproduce con
+   * sonido, y bucle porque el video es una demostración continua.
    */
   autoPlay?: boolean;
   className?: string;
@@ -45,7 +44,12 @@ export function VideoPlayer({
   autoPlay = false,
   className,
 }: VideoPlayerProps) {
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [playedByClick, setPlayedByClick] = useState(false);
+
+  /* Derivado, no copiado al estado: `autoPlay` puede volverse true con el
+     componente ya montado —cuando la sección entra en pantalla— y un estado
+     espejo obligaría a sincronizarlo desde un efecto. */
+  const isPlaying = autoPlay || playedByClick;
 
   return (
     <figure className={cn("m-0 flex flex-col gap-3", className)}>
@@ -76,7 +80,7 @@ export function VideoPlayer({
             <button
               type="button"
               aria-label={playAriaLabel}
-              onClick={() => setIsPlaying(true)}
+              onClick={() => setPlayedByClick(true)}
               className="absolute bottom-6 left-6 inline-flex h-13 items-center gap-3 bg-accent px-6 font-display text-label font-bold uppercase text-on-accent transition-colors hover:bg-accent/85"
             >
               <Play aria-hidden className="size-4 fill-current" />

@@ -45,7 +45,9 @@ export async function Hero({ locale }: { locale: Locale }) {
         className="absolute inset-0 -z-10 bg-gradient-to-b from-night/92 via-night/75 to-night/95 md:bg-gradient-to-r md:from-night md:via-night/70 md:to-transparent"
       />
 
-      <Container className="flex flex-1 flex-col pt-[calc(var(--spacing-header)+3.5rem)] pb-24 lg:pb-28">
+      {/* 112px bajo el header y 80px abajo: el aire que marca el diseño entre
+          la banda del header y el filete de apertura. */}
+      <Container className="flex flex-1 flex-col pt-[calc(var(--spacing-header)+5rem)] pb-20 lg:pt-[calc(var(--spacing-header)+7rem)]">
         {/* `my-auto` y no `justify-center`: centrar con flex desborda por
            arriba cuando el texto es más alto que el hueco —en móvil el
            filete se metía debajo del header fijo—. Con márgenes automáticos
