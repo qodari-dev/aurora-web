@@ -18,6 +18,13 @@ import { localizedHref } from "@/i18n/routing";
  * `poster`, de modo que la primera pintura no espera a los 4 MB del MP4. El
  * degradado sobre él no es estética: sin un fondo opaco bajo el texto, el
  * contraste cae por debajo de AA en los fotogramas claros.
+ *
+ * Encuadre: el video es 16:9 y la sección mide 820px de alto, así que por
+ * encima de ~1458px de ancho `object-cover` empieza a recortarlo por arriba
+ * y por abajo a partes iguales. A 1920px el recorte superior es de 126px y
+ * la cabecera del chat —lo único que se lee en el fotograma— acababa justo
+ * detrás del header. Anclar el encuadre arriba (`object-[62%_top]`) manda
+ * todo el recorte al borde inferior, donde solo hay fondo.
  */
 export async function Hero({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
@@ -38,11 +45,20 @@ export async function Hero({ locale }: { locale: Locale }) {
         loop
         playsInline
         preload="metadata"
-        className="absolute inset-0 -z-20 size-full object-cover object-[62%_center]"
+        className="absolute inset-0 -z-20 size-full object-cover object-[62%_top]"
       />
       <span
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-b from-night/92 via-night/75 to-night/95 md:bg-gradient-to-r md:from-night md:via-night/70 md:to-transparent"
+      />
+      {/* Banda oscura bajo el header: el degradado principal corre de
+          izquierda a derecha en escritorio y deja el ángulo superior derecho
+          del video a plena luz, justo donde cruza el header. Esta se encarga
+          de que la banda se apoye siempre en negro, sea cual sea el
+          fotograma. */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-night via-night/60 to-transparent"
       />
 
       {/* 112px bajo el header y 80px abajo: el aire que marca el diseño entre
