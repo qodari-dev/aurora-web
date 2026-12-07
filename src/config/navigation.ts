@@ -26,17 +26,18 @@ export const anchors = {
 } as const;
 
 /**
- * Enlaces del header, en el orden en que aparecen en la página.
+ * Enlaces del header, en el mismo orden en que se recorren al bajar: primero
+ * cómo funciona, luego qué módulos hay, para quién es y, al final, las dudas.
+ * Así el menú es un índice de la página y no una lista suelta.
  *
- * Cinco destinos distintos: el canvas rotula el primero «Soluciones», pero
- * esa etiqueta apuntaría a la misma sección que «Módulos», así que aquí cada
- * enlace lleva a un sitio diferente. Cinco es el techo: a 1024px seis
- * etiquetas ya no caben junto al logo y el CTA.
+ * Cuatro y no cinco: el header lleva ahora dos acciones —WhatsApp y el
+ * demo—, y «Analíticas» era el enlace más prescindible porque la sección de
+ * plataforma se encuentra bajando. Sigue en el footer, que es donde se
+ * espera el mapa completo.
  */
 export const mainNav: NavItem[] = [
-  { labelKey: "modules", href: anchors.modules },
   { labelKey: "howItWorks", href: anchors.howItWorks },
-  { labelKey: "insights", href: anchors.platform },
+  { labelKey: "modules", href: anchors.modules },
   { labelKey: "industries", href: anchors.industries },
   { labelKey: "faq", href: anchors.faq },
 ];

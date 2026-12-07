@@ -18,6 +18,14 @@ type VideoPlayerProps = {
   duration: string;
   /** Pie de foto opcional, en el paréntesis de la marca. */
   caption?: string;
+  /**
+   * Arranca ya reproduciendo, en silencio y en bucle. Solo se usa cuando el
+   * visitante acaba de pedir otro video —al cambiar de módulo—, nunca en la
+   * primera carga: el navegador exige silencio para autoreproducir, y
+   * descargar 5 MB que nadie ha pedido sería cobrarle la visita a quien pasa
+   * de largo.
+   */
+  autoPlay?: boolean;
   className?: string;
 };
 
@@ -34,22 +42,26 @@ export function VideoPlayer({
   playAriaLabel,
   duration,
   caption,
+  autoPlay = false,
   className,
 }: VideoPlayerProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(autoPlay);
 
   return (
     <figure className={cn("m-0 flex flex-col gap-3", className)}>
       <div className="relative aspect-video w-full overflow-hidden bg-black">
         {isPlaying ? (
-          /* `autoPlay` solo aparece tras el clic, así que no es reproducción
-             automática: es la continuación del gesto del visitante. */
+          /* En los dos casos la reproducción nace de un gesto: el clic en
+             play, o el cambio de módulo. El bucle silencioso solo se activa
+             en el segundo, donde el video hace de demostración continua. */
           <video
             src={src}
             poster={poster}
             controls
             autoPlay
             playsInline
+            loop={autoPlay}
+            muted={autoPlay}
             className="size-full object-cover"
           />
         ) : (

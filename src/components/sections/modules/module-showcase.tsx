@@ -36,6 +36,15 @@ export function ModuleShowcase({
   labels,
 }: ModuleShowcaseProps) {
   const [selected, setSelected] = useState<ModuleId>(initial);
+  /* El primer módulo se queda en el póster: nadie ha pedido todavía un video
+     de 5 MB. A partir del primer cambio, el visitante ya dijo que quiere
+     verlos, así que el siguiente arranca solo y en bucle. */
+  const [hasChosen, setHasChosen] = useState(false);
+
+  const choose = (id: ModuleId) => {
+    setSelected(id);
+    setHasChosen(true);
+  };
 
   const index = Math.max(
     0,
@@ -73,7 +82,7 @@ export function ModuleShowcase({
                       key={card.id}
                       type="button"
                       aria-pressed={isActive}
-                      onClick={() => setSelected(card.id)}
+                      onClick={() => choose(card.id)}
                       className={cn(
                         "h-11 border px-4 text-label uppercase transition-colors",
                         isActive
@@ -91,9 +100,10 @@ export function ModuleShowcase({
       </div>
 
       {/* `key`: al cambiar de módulo se monta un reproductor nuevo, así el
-          video anterior se detiene y vuelve a aparecer el póster. */}
+          video anterior se detiene y el nuevo empieza desde el principio. */}
       <VideoPlayer
         key={current.id}
+        autoPlay={hasChosen}
         src={current.video}
         poster={current.poster}
         posterAlt={current.posterAlt}
@@ -121,7 +131,7 @@ export function ModuleShowcase({
 
         <button
           type="button"
-          onClick={() => setSelected(next.id)}
+          onClick={() => choose(next.id)}
           className="inline-flex h-12 items-center gap-3 border border-ink px-5 font-display text-label font-bold uppercase text-ink transition-colors hover:border-accent hover:text-accent"
         >
           {labels.next}

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { LocaleSwitch } from "@/components/layout/locale-switch";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
 import type { Locale } from "@/i18n/config";
@@ -10,11 +12,18 @@ import type { Locale } from "@/i18n/config";
 type MobileNavProps = {
   items: { label: string; href: string }[];
   cta: { label: string; href: string };
+  whatsapp: { label: string; href: string };
   locale: Locale;
   labels: { open: string; close: string; language: string };
 };
 
-export function MobileNav({ items, cta, locale, labels }: MobileNavProps) {
+export function MobileNav({
+  items,
+  cta,
+  whatsapp,
+  locale,
+  labels,
+}: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   // Bloquea el scroll de fondo y permite cerrar con Escape.
@@ -63,41 +72,62 @@ export function MobileNav({ items, cta, locale, labels }: MobileNavProps) {
         </span>
       </button>
 
-      {isOpen && (
-        <div
-          id="mobile-nav-panel"
-          data-theme="universo"
-          className="fixed inset-x-0 top-header bottom-0 z-40 overflow-y-auto border-t border-hairline bg-surface px-6 py-8 text-ink"
-        >
-          <nav className="flex flex-col">
-            {items.map((item) => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="border-b border-hairline py-4 font-display text-h3 uppercase transition-colors hover:text-accent"
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <Button
-            href={cta.href}
-            size="lg"
-            className="mt-8 w-full"
-            onClick={() => setIsOpen(false)}
+      {/* El panel se monta en `document.body` y no aquí dentro: en cuanto se
+          hace scroll el header toma `backdrop-blur`, y un filtro de fondo
+          convierte al header en el bloque contenedor de sus descendientes
+          `fixed`. El panel se quedaba midiendo los 88px del header en vez de
+          la pantalla entera. */}
+      {isOpen &&
+        createPortal(
+          <div
+            id="mobile-nav-panel"
+            data-theme="universo"
+            className="fixed inset-x-0 top-header bottom-0 z-40 overflow-y-auto border-t border-hairline bg-surface px-6 py-8 text-ink xl:hidden"
           >
-            {cta.label}
-          </Button>
+            <nav className="flex flex-col">
+              {items.map((item) => (
+                <NavLink
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="border-b border-hairline py-4 font-display text-h3 uppercase transition-colors hover:text-accent"
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
 
-          <LocaleSwitch
-            locale={locale}
-            label={labels.language}
-            className="mt-8"
-          />
-        </div>
-      )}
+            {/* Mismo par de acciones que en escritorio y en el mismo orden. */}
+            <div className="mt-8 flex flex-col gap-3">
+              <Button
+                href={cta.href}
+                size="lg"
+                className="w-full"
+                onClick={() => setIsOpen(false)}
+              >
+                {cta.label}
+              </Button>
+
+              <Button
+                href={whatsapp.href}
+                variant="outline"
+                size="lg"
+                className="w-full"
+                onClick={() => setIsOpen(false)}
+              >
+                <WhatsappIcon className="size-4 text-accent" />
+                {whatsapp.label}
+              </Button>
+            </div>
+
+            <LocaleSwitch
+              locale={locale}
+              label={labels.language}
+              className="mt-8"
+            />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

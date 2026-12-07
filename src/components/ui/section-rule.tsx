@@ -59,7 +59,12 @@ export function SectionRule({
       )}
 
       <span aria-hidden className="flex-1" />
-      <span aria-hidden className="mr-2 size-[5px] rounded-full bg-accent" />
+      {/* El latido es decorativo: `prefers-reduced-motion` lo apaga en
+          globals.css, donde vive la regla global. */}
+      <span
+        aria-hidden
+        className="mr-2 size-[5px] animate-beacon rounded-full bg-accent"
+      />
     </div>
   );
 }

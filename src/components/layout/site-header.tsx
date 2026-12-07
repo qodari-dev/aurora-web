@@ -1,11 +1,12 @@
 import { HeaderShell } from "@/components/layout/header-shell";
 import { LocaleSwitch } from "@/components/layout/locale-switch";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { NavLink } from "@/components/ui/nav-link";
-import { headerCta, mainNav } from "@/config/navigation";
+import { headerCta, mainNav, whatsappHref } from "@/config/navigation";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/routing";
@@ -21,6 +22,14 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const cta = {
     label: dict.nav[headerCta.labelKey],
     href: localizedHref(locale, headerCta.href),
+  };
+
+  /* Los dos canales de entrada, de menos a más compromiso: escribir por
+     WhatsApp es inmediato y anónimo; agendar un demo es ponerle fecha. Por
+     eso el turquesa se lo queda el segundo y WhatsApp va en contorno. */
+  const whatsapp = {
+    label: dict.nav.whatsapp,
+    href: whatsappHref,
   };
 
   return (
@@ -47,18 +56,33 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 lg:gap-4">
           <LocaleSwitch
             locale={locale}
             label={dict.nav.language}
             className="hidden sm:flex"
           />
-          <Button href={cta.href} className="hidden whitespace-nowrap xl:inline-flex">
+
+          <Button
+            href={whatsapp.href}
+            variant="outline"
+            className="hidden whitespace-nowrap xl:inline-flex"
+          >
+            <WhatsappIcon className="size-4 text-accent" />
+            {whatsapp.label}
+          </Button>
+
+          <Button
+            href={cta.href}
+            className="hidden whitespace-nowrap xl:inline-flex"
+          >
             {cta.label}
           </Button>
+
           <MobileNav
             items={items}
             cta={cta}
+            whatsapp={whatsapp}
             locale={locale}
             labels={{
               open: dict.nav.openMenu,
