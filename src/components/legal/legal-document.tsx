@@ -26,9 +26,11 @@ export function LegalDocument({ doc, locale }: LegalDocumentProps) {
   }).format(new Date(doc.updatedAt));
 
   return (
-    <Section containerClassName="max-w-[80ch]">
-      <h1 className="text-h2 text-brand lg:text-h1">{doc.title}</h1>
-      <p className="mt-3 text-body-sm text-ink-subtle">{updated}</p>
+    /* `pt-header`: el header es fijo y estas páginas no tienen hero debajo
+       del que pasar, así que se apartan ellas mismas. */
+    <Section className="pt-header" containerClassName="max-w-[80ch] gap-0">
+      <h1 className="font-display text-h2 uppercase">{doc.title}</h1>
+      <p className="mt-3 text-label uppercase text-ink-muted">{updated}</p>
 
       <Prose className="mt-10">
         {doc.intro?.map((block, index) => (

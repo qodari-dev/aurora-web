@@ -41,10 +41,13 @@ export function ConsentBanner({ labels, policyHref }: ConsentBannerProps) {
          Desde `sm` el aviso va centrado y no llega a esa esquina. */
       className="fixed inset-x-0 bottom-0 z-50 animate-fade-in p-4 pb-28 sm:p-6"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-5 rounded-card bg-surface p-6 shadow-elevated ring-1 ring-border sm:flex-row sm:items-center sm:gap-8">
+      <div
+        data-theme="universo"
+        className="mx-auto flex max-w-3xl flex-col gap-5 border border-hairline bg-surface p-6 text-ink sm:flex-row sm:items-center sm:gap-8"
+      >
         <div className="flex-1">
-          <p className="text-body font-semibold text-brand">{labels.title}</p>
-          <p className="mt-2 text-body-sm text-ink-body">
+          <p className="font-display text-label uppercase">{labels.title}</p>
+          <p className="mt-2 text-body-sm text-ink-muted">
             {labels.description}{" "}
             <NavLink
               href={policyHref}
@@ -58,7 +61,7 @@ export function ConsentBanner({ labels, policyHref }: ConsentBannerProps) {
         {/* `shrink-0` para que los botones no se compriman cuando el texto es
             largo; en móvil ocupan el ancho completo y quedan a la misma altura. */}
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          <Button variant="secondary" size="md" onClick={reject}>
+          <Button variant="outline" size="md" onClick={reject}>
             {labels.reject}
           </Button>
           <Button variant="primary" size="md" onClick={accept}>

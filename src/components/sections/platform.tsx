@@ -1,0 +1,107 @@
+import Image from "next/image";
+
+import { Section } from "@/components/ui/section";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import { anchors } from "@/config/navigation";
+import { getDictionary } from "@/i18n/dictionaries";
+
+/**
+ * La plataforma por dentro: integración con los sistemas del cliente y
+ * analítica de la operación. Dos bloques espejados, cada uno con una captura
+ * real del producto (fotogramas del video de Atención, para que el sitio y
+ * los videos hablen el mismo idioma visual).
+ */
+export async function Platform() {
+  const dict = await getDictionary();
+  const { integration, analytics } = dict.platform;
+
+  return (
+    <Section
+      theme="lienzo"
+      id={anchors.platform.slice(1)}
+      containerClassName="gap-20 lg:gap-24"
+    >
+      <div className="flex flex-wrap items-center gap-10 lg:gap-14">
+        <div className="flex min-w-0 flex-1 basis-[28rem] flex-col gap-8">
+          <SectionRule labels={integration.rule} closing={false} />
+
+          <Titular
+            intro={integration.intro}
+            protagonist={integration.protagonist}
+            complement={integration.complement}
+          />
+
+          <p className="text-lead">{integration.body}</p>
+
+          <ul className="flex flex-wrap gap-2">
+            {integration.systems.map((system) => (
+              <li
+                key={system}
+                className="border border-ink px-3.5 py-2.5 text-label uppercase"
+              >
+                {system}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col bg-night">
+          <Image
+            src="/product/datos-en-vivo.webp"
+            alt={integration.imageAlt}
+            width={780}
+            height={720}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="h-auto w-full"
+          />
+          <figcaption className="px-6 pb-5 text-caption uppercase text-grey">
+            ({integration.caption})
+          </figcaption>
+        </figure>
+      </div>
+
+      {/* `wrap-reverse`: en escritorio la captura va a la izquierda, pero al
+          apilar en móvil el texto debe quedar primero. */}
+      <div className="flex flex-wrap-reverse items-center gap-10 lg:gap-14">
+        <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col bg-night">
+          <Image
+            src="/product/mide-y-mejora.webp"
+            alt={analytics.imageAlt}
+            width={780}
+            height={720}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="h-auto w-full"
+          />
+          <figcaption className="px-6 pb-5 text-caption uppercase text-grey">
+            ({analytics.caption})
+          </figcaption>
+        </figure>
+
+        <div className="flex min-w-0 flex-1 basis-[28rem] flex-col gap-8">
+          <SectionRule labels={analytics.rule} closing={false} />
+
+          <Titular
+            intro={analytics.intro}
+            protagonist={analytics.protagonist}
+            complement={analytics.complement}
+          />
+
+          <ol className="grid gap-7 sm:grid-cols-2">
+            {analytics.items.map((item, index) => (
+              <li
+                key={item.title}
+                className="flex flex-col gap-2 border-t border-ink pt-4"
+              >
+                <h3 className="text-label font-semibold uppercase">
+                  {String(index + 1).padStart(2, "0")}. {item.title}
+                </h3>
+                <p className="text-body-sm">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </Section>
+  );
+}

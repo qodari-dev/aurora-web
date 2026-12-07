@@ -1,60 +1,65 @@
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-
-import { WhatsappIcon } from "@/components/ui/brand-icons";
+import { AuroraMark } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/ui/section";
+import { Container } from "@/components/ui/container";
 import { headerCta, whatsappHref } from "@/config/navigation";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/routing";
 
-type ClosingCtaProps = {
-  locale: Locale;
-};
+/**
+ * Cierre de la página. El protagonista se desenfoca letra a letra —el recurso
+ * de «transición» del manual de marca— y por eso no usa `<Titular>`: es el
+ * único titular con tratamiento propio.
+ */
+export async function ClosingCta({ locale }: { locale: Locale }) {
+  const dict = await getDictionary();
+  const t = dict.closing;
 
-/** Banda de cierre antes del footer. */
-export async function ClosingCta({ locale }: ClosingCtaProps) {
-  const { closingCta: t } = await getDictionary();
+  /* Cada letra del tramo final pierde nitidez un paso más. */
+  const fades = ["opacity-85 blur-[0.6px]", "opacity-60 blur-[1.6px]", "opacity-35 blur-[3px]"];
 
   return (
-    <Section
-      id="cta"
-      spacing="none"
-      className="bg-surface-alt py-16 text-center lg:py-20"
-    >
-      <span className="mx-auto flex size-16 items-center justify-center rounded-card bg-surface shadow-card">
-        <Image
-          src="/logo.png"
-          alt=""
-          aria-hidden
-          width={114}
-          height={114}
-          sizes="40px"
-          className="size-10"
-        />
-      </span>
+    <section data-theme="universo" className="bg-surface text-ink">
+      <Container className="flex flex-col gap-8 pt-28 pb-24 lg:pt-32 lg:pb-28">
+        <AuroraMark className="h-11 self-start" />
 
-      <h2 className="mt-8 text-h2 text-brand lg:text-h1">
-        {t.titleLead}{" "}
-        <span className="block text-highlight">{t.titleHighlight}</span>
-      </h2>
+        <div className="flex items-end gap-8">
+          <h2 className="flex min-w-0 flex-col items-start gap-3 font-display uppercase">
+            <span className="text-intro font-normal tracking-[0.02em]">
+              {t.intro}
+            </span>
+            <span className="text-display font-extrabold">
+              {t.protagonistSolid}
+              {t.protagonistFade.split("").map((letter, index) => (
+                <span
+                  key={index}
+                  aria-hidden
+                  className={`inline-block ${fades[index] ?? fades.at(-1)}`}
+                >
+                  {letter}
+                </span>
+              ))}
+              <span className="sr-only">{t.protagonistFade}</span>
+            </span>
+            <span className="text-complement font-bold tracking-[0.02em] text-accent">
+              {t.complement}
+            </span>
+          </h2>
 
-      <p className="mx-auto mt-5 max-w-2xl text-body-lg text-ink-body">
-        {t.description}
-      </p>
+          <span aria-hidden className="mb-4 hidden h-px flex-1 bg-rule lg:block" />
+        </div>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
-        <Button href={localizedHref(locale, headerCta.href)} size="lg">
-          {t.cta}
-          <ArrowRight aria-hidden className="size-5" />
-        </Button>
+        <p className="max-w-xl text-lead">{t.body}</p>
 
-        <Button href={whatsappHref} variant="secondary" size="lg">
-          <WhatsappIcon className="size-5" />
-          {t.whatsappCta}
-        </Button>
-      </div>
-    </Section>
+        <div className="flex flex-wrap gap-4">
+          <Button href={localizedHref(locale, headerCta.href)} size="lg">
+            {t.cta}
+          </Button>
+          <Button href={whatsappHref} variant="outline" size="lg">
+            {t.secondaryCta}
+          </Button>
+        </div>
+      </Container>
+    </section>
   );
 }

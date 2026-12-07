@@ -1,46 +1,128 @@
-import { Check } from "lucide-react";
+import {
+  ArrowLeftRight,
+  BarChart3,
+  History,
+  LayoutGrid,
+  Lock,
+  Users,
+} from "lucide-react";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import { anchors, headerCta } from "@/config/navigation";
+import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { localizedHref } from "@/i18n/routing";
 
-export async function Security() {
-  const { security: t } = await getDictionary();
+/**
+ * Seguridad e implementación en una sola banda clara (variante B del diseño):
+ * primero qué controla el cliente, después cómo lo ponemos en marcha. Van
+ * juntas porque responden a la misma pregunta de un comité de compras.
+ *
+ * El orden de los iconos sigue al de `security.items` en el diccionario.
+ */
+const securityIcons = [
+  Users,
+  History,
+  ArrowLeftRight,
+  Lock,
+  LayoutGrid,
+  BarChart3,
+];
+
+export async function Security({ locale }: { locale: Locale }) {
+  const dict = await getDictionary();
+  const t = dict.security;
+  const impl = dict.implementation;
 
   return (
-    <Section id="seguridad">
-      {/* Titular a la izquierda y lista a la derecha: a ancho completo la lista
-          quedaba suelta bajo el texto y la sección se leía como dos bloques sin
-          relación. Enfrentados, la lista actúa de respaldo del titular. */}
-      <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div>
-          <Eyebrow>{t.eyebrow}</Eyebrow>
+    <Section
+      theme="lienzo"
+      id={anchors.security.slice(1)}
+      containerClassName="gap-20 lg:gap-24"
+    >
+      <div className="flex flex-col gap-10">
+        <SectionRule labels={t.rule} />
 
-          {/* El resalte va en un `span` de bloque: fuerza el salto tras «y» sin
-              depender de dónde caiga el ajuste automático. */}
-          <h2 className="mt-5 text-h2 text-brand lg:text-h1">
-            {t.titleLead}{" "}
-            <span className="block text-highlight">{t.titleHighlight}</span>
-          </h2>
-
-          <p className="mt-5 text-body-lg text-ink-body">{t.description}</p>
+        <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
+          <Titular
+            className="basis-[34rem]"
+            intro={t.intro}
+            protagonist={t.protagonist}
+            complement={t.complement}
+          />
+          <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
         </div>
 
-        <ul className="flex flex-col gap-4">
-          {t.items.map((item) => (
-            <li key={item} className="flex items-center gap-3">
-              <Check
-                aria-hidden
-                className="size-5 shrink-0 text-tint-teal-fg"
-                strokeWidth={2.5}
-              />
-              {/* `ink-body` y no `ink-subtle`: este último está definido para
-                  labels y captions y sobre blanco se queda en 3.07:1, por
-                  debajo del 4.5:1 de AA. Aquí la lista es contenido principal. */}
-              <span className="text-body text-ink-body">{item}</span>
+        <ul className="grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
+          {t.items.map((item, index) => {
+            const Icon = securityIcons[index];
+
+            return (
+              <li
+                key={item.title}
+                className="flex min-h-48 flex-col gap-4 bg-surface p-7"
+              >
+                <div className="flex items-start justify-between">
+                  <Icon aria-hidden className="size-8 stroke-[1.5]" />
+                  <span className="font-display text-label font-bold">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="text-h4 font-semibold">{item.title}</h3>
+                <p className="text-body-sm">{item.body}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="flex flex-col gap-10" id="implementacion">
+        <SectionRule labels={impl.rule} />
+
+        <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
+          <Titular
+            className="basis-[34rem]"
+            intro={impl.intro}
+            protagonist={impl.protagonist}
+            complement={impl.complement}
+          />
+          <p className="max-w-md flex-1 basis-80 text-lead">{impl.lead}</p>
+        </div>
+
+        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {impl.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="flex flex-col gap-3 border-t-2 border-accent pt-5"
+            >
+              <span className="font-display text-h3 font-bold">
+                {String(index + 1).padStart(2, "0")}.
+              </span>
+              <h3 className="text-h4 font-semibold">{step.title}</h3>
+              <p className="text-body-sm">{step.body}</p>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        {/* Cierre de la banda: el único CTA entre el hero y el pie. */}
+        <div
+          data-theme="universo"
+          className="flex flex-wrap items-center justify-between gap-6 bg-surface p-6 text-ink sm:p-10 lg:px-12"
+        >
+          <div className="flex flex-col gap-2">
+            <p className="font-display text-h3 uppercase">
+              {impl.banner.title}
+            </p>
+            <p className="text-body text-ink-muted">{impl.banner.body}</p>
+          </div>
+
+          <Button href={localizedHref(locale, headerCta.href)} size="lg">
+            {impl.banner.cta}
+          </Button>
+        </div>
       </div>
     </Section>
   );

@@ -1,82 +1,68 @@
-import { ChartSpline, MessageSquare, Sun } from "lucide-react";
-
-import {
-  CustomerServicePanel,
-  MarketingPanel,
-  OperationsPanel,
-} from "@/components/sections/modules/panels";
-import {
-  ModuleTabs,
-  type ModuleTab,
-} from "@/components/sections/modules/module-tabs";
-import { Button } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { ModuleShowcase, type ModuleCard } from "@/components/sections/modules/module-showcase";
 import { Section } from "@/components/ui/section";
-import { headerCta, moduleTabs } from "@/config/navigation";
-import type { Locale } from "@/i18n/config";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import {
+  defaultModule,
+  moduleGroups,
+  modulePoster,
+  moduleVideo,
+  modules,
+} from "@/config/modules";
+import { anchors } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
-import { localizedHref } from "@/i18n/routing";
-
-type ModulesProps = {
-  locale: Locale;
-};
 
 /**
- * «Módulos de Aurora»: reúne bajo pestañas lo que antes eran tres secciones
- * separadas (atención al cliente, operaciones y marketing).
+ * «Una plataforma modular»: las once pastillas y el video del módulo elegido
+ * (variante B del diseño: la lista arriba y el video a todo el ancho).
  *
- * Las anclas salen de `moduleTabs` para que las pestañas y los enlaces que
- * apuntan a ellas desde el footer no puedan desincronizarse.
+ * El servidor arma las tarjetas —texto traducido + rutas de los archivos— y
+ * el cliente solo se ocupa de cuál está seleccionada.
  */
-export async function Modules({ locale }: ModulesProps) {
+export async function Modules() {
   const dict = await getDictionary();
   const t = dict.modules;
 
-  const iconClass = "size-5 shrink-0";
-  const icons = [
-    <MessageSquare key="cs" aria-hidden className={iconClass} />,
-    <Sun key="ops" aria-hidden className={iconClass} />,
-    <ChartSpline key="mkt" aria-hidden className={iconClass} />,
-  ];
+  const cards: ModuleCard[] = modules.map((module) => {
+    const copy = t.items[module.id];
 
-  const tabs: ModuleTab[] = [
-    t.tabCustomerService,
-    t.tabOperations,
-    t.tabMarketing,
-  ].map((label, index) => ({
-    label,
-    anchor: moduleTabs[index].href.replace("#", ""),
-    icon: icons[index],
-  }));
+    return {
+      ...module,
+      ...copy,
+      video: moduleVideo(module.id),
+      poster: modulePoster(module.id),
+      posterAlt: t.posterAlt.replace("{module}", copy.label),
+      playAriaLabel: dict.video.playModuleAria
+        .replace("{module}", copy.label)
+        .replace("{duration}", module.duration),
+    };
+  });
 
   return (
-    <Section id="modulos">
-      <Eyebrow>{t.eyebrow}</Eyebrow>
+    <Section id={anchors.modules.slice(1)}>
+      <SectionRule labels={t.rule} accentFirst />
 
-      <h2 className="mt-5 text-h2 text-brand lg:text-h1">
-        {t.titleLead}{" "}
-        <span className="block text-highlight">{t.titleHighlight}</span>
-      </h2>
+      <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
+        <Titular
+          className="basis-[36rem]"
+          intro={t.intro}
+          protagonist={t.protagonist}
+          complement={t.complement}
+        />
+        <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
+      </div>
 
-      <p className="mt-6 text-body-lg text-ink-body">{t.description}</p>
-
-      <ModuleTabs
-        className="mt-12 lg:mt-16"
-        tabs={tabs}
-        panels={[
-          <CustomerServicePanel key="customer-service" />,
-          <OperationsPanel key="operations" />,
-          <MarketingPanel key="marketing" />,
-        ]}
+      <ModuleShowcase
+        cards={cards}
+        initial={defaultModule}
+        groups={moduleGroups.map((key) => ({ key, label: dict.nav[key] }))}
+        labels={{
+          list: t.listLabel,
+          next: t.next,
+          play: dict.video.playFull,
+          cardIntro: t.cardIntro,
+        }}
       />
-
-      <Button
-        href={localizedHref(locale, headerCta.href)}
-        size="lg"
-        className="mt-12"
-      >
-        {t.cta}
-      </Button>
     </Section>
   );
 }

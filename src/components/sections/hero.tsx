@@ -1,0 +1,86 @@
+import { Play } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { PixelMotif } from "@/components/ui/pixel-motif";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import { anchors, headerCta } from "@/config/navigation";
+import { heroVideo } from "@/config/modules";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { localizedHref } from "@/i18n/routing";
+
+/**
+ * Hero: el titular sobre el video de marca en bucle.
+ *
+ * El video es decorado, no contenido: va silenciado, en bucle y con
+ * `poster`, de modo que la primera pintura no espera a los 4 MB del MP4. El
+ * degradado sobre él no es estética: sin un fondo opaco bajo el texto, el
+ * contraste cae por debajo de AA en los fotogramas claros.
+ */
+export async function Hero({ locale }: { locale: Locale }) {
+  const dict = await getDictionary();
+  const t = dict.hero;
+
+  return (
+    <section
+      data-theme="universo"
+      className="relative isolate flex min-h-[38rem] flex-col overflow-hidden bg-night text-ink lg:min-h-[51.25rem]"
+    >
+      <video
+        role="img"
+        aria-label={t.videoAlt}
+        src={heroVideo.src}
+        poster={heroVideo.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 -z-20 size-full object-cover object-[62%_center]"
+      />
+      <span
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-night/92 via-night/75 to-night/95 md:bg-gradient-to-r md:from-night md:via-night/70 md:to-transparent"
+      />
+
+      <Container className="flex flex-1 flex-col justify-center gap-8 pt-[calc(var(--spacing-header)+3.5rem)] pb-24 lg:pb-28">
+        <div className="flex max-w-xl flex-col gap-8">
+          <SectionRule labels={t.rule} accentFirst closing={false} />
+
+          <Titular
+            as="h1"
+            size="h1"
+            ruled
+            intro={t.intro}
+            protagonist={t.protagonist}
+            complement={t.complement}
+          />
+
+          <p className="max-w-lg text-lead text-ink">{t.body}</p>
+
+          <div className="flex flex-wrap gap-4">
+            <Button href={localizedHref(locale, headerCta.href)} size="lg">
+              {t.cta}
+            </Button>
+            <Button
+              href={localizedHref(locale, anchors.overview)}
+              variant="outline"
+              size="lg"
+            >
+              <Play aria-hidden className="size-3.5 fill-accent text-accent" />
+              {t.secondaryCta}
+            </Button>
+          </div>
+
+          <p className="text-caption uppercase text-ink-muted">({t.channels})</p>
+        </div>
+      </Container>
+
+      {/* Solo en escritorio: en móvil el alto del hero lo manda el texto y el
+          motivo se le echaría encima. */}
+      <PixelMotif className="absolute bottom-10 left-6 hidden lg:left-12 lg:grid" />
+    </section>
+  );
+}

@@ -2,25 +2,33 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+/**
+ * Botón de la marca: rectángulo vivo, Mortend en caja alta y una sola altura
+ * por tamaño. No hay radio ni sombra: la jerarquía la dan el relleno y el
+ * contorno, no el relieve.
+ */
+
+export type ButtonVariant = "primary" | "outline" | "quiet";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-medium whitespace-nowrap transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-3 text-center font-display text-label font-bold uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-ink-inverse hover:bg-brand-hover",
-  /* El contorno usa el navy de marca a baja opacidad, no un gris neutro: así
-     se lee como un botón y no como el borde de una tarjeta. */
-  secondary:
-    "bg-surface text-ink border border-brand/40 hover:bg-surface-muted",
-  ghost: "text-ink hover:bg-surface-muted",
+  /** Acción principal. El turquesa solo se usa aquí y en los acentos. */
+  primary: "bg-accent text-on-accent hover:bg-accent/85",
+  /** Acción secundaria: mismo peso tipográfico, solo contorno. */
+  outline: "border border-ink text-ink hover:border-accent hover:text-accent",
+  /** Terciaria, sin caja (enlaces de lista, cerrar menú). */
+  quiet: "text-ink hover:text-accent",
 };
 
+/* Altura mínima, no fija: una etiqueta larga en móvil parte en dos líneas
+   en lugar de desbordar el ancho de la pantalla. */
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-body-sm",
-  md: "h-11 px-5 text-body-sm",
-  lg: "h-12 px-7 text-body",
+  sm: "min-h-11 px-4 py-2",
+  md: "min-h-12 px-6 py-2.5",
+  lg: "min-h-13 px-6 py-3 sm:px-7",
 };
 
 type BaseProps = {
@@ -38,8 +46,8 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 /**
- * Botón único de la app. Renderiza `<Link>` cuando recibe `href`
- * y `<button>` en caso contrario, para que estilos y estados vivan en un solo sitio.
+ * Renderiza `<Link>` cuando recibe `href` y `<button>` en caso contrario,
+ * para que estilos y estados vivan en un solo sitio.
  */
 export function Button({
   variant = "primary",

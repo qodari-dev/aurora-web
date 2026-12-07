@@ -1,144 +1,110 @@
-import {
-  Bot,
-  ChartLine,
-  Headphones,
-  MessagesSquare,
-  Plug,
-  ScanSearch,
-  SlidersHorizontal,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { howItWorksHref } from "@/config/navigation";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import { anchors } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
-import { cn } from "@/lib/utils";
 
-/** Destino del botón «Ver cómo funciona» del hero. */
-const sectionId = howItWorksHref.replace("#", "");
-
-type Step = { title: string; description: string; icon: LucideIcon };
-
+/**
+ * «Cómo funciona», en dos fases (variante B del diseño): la puesta en marcha
+ * como línea de tiempo numerada sobre platino, y la operación diaria como
+ * ciclo sobre noche. La separación importa: lo primero pasa una vez, lo
+ * segundo todos los días.
+ */
 export async function HowItWorks() {
-  const { howItWorks: t } = await getDictionary();
-
-  /* TODO: iconos aproximados con lucide; el Figma usa unos propios. */
-
-  /* Lo que montamos nosotros antes de arrancar. */
-  const setupSteps = [
-    { ...t.diagnosis, icon: ScanSearch },
-    { ...t.setup, icon: SlidersHorizontal },
-    { ...t.integration, icon: Plug },
-    { ...t.channels, icon: MessagesSquare },
-  ] satisfies Step[];
-
-  /* Lo que ocurre cada día una vez Aurora está en marcha. */
-  const runSteps = [
-    { ...t.assist, icon: Bot },
-    { ...t.handoff, icon: Headphones },
-    { ...t.measure, icon: ChartLine },
-  ] satisfies Step[];
+  const dict = await getDictionary();
+  const t = dict.howItWorks;
 
   return (
-    <Section id={sectionId} className="bg-surface-alt">
-      <Eyebrow>{t.eyebrow}</Eyebrow>
+    <Section theme="lienzo" id={anchors.howItWorks.slice(1)}>
+      <SectionRule labels={t.rule} />
 
-      {/* `max-w` en `em`: mantiene el corte del diseño ("…operando / en
-          semanas…") y escala con el tamaño de fuente. */}
-      <h2 className="mt-5 max-w-[13em] text-h2 text-brand lg:text-h1">
-        {t.title}
-      </h2>
+      <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
+        <Titular
+          className="basis-[36rem]"
+          intro={t.intro}
+          protagonist={t.protagonist}
+          complement={t.complement}
+        />
+        <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
+      </div>
 
-      <p className="mt-5 max-w-xl text-body-lg text-ink-body">
-        {t.description}
-      </p>
+      {/* Fase 1 — una sola vez */}
+      <div className="flex flex-col gap-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h3 className="text-label font-semibold uppercase">
+            {t.phaseOne.label}
+          </h3>
+          <p className="text-caption uppercase">({t.phaseOne.note})</p>
+        </div>
 
-      {/* Dos fases en vez de una lista corrida: el lector distingue de un
-          vistazo lo que hacemos nosotros de lo que pasa cuando ya opera.
-          La distinción va en el rótulo además del color — el color por sí
-          solo no puede cargar el significado (WCAG 1.4.1). */}
-      <div className="mt-12 space-y-12 lg:mt-16">
-        <Phase label={t.phaseSetup} tone="blue" steps={setupSteps} start={1} />
-        <Phase label={t.phaseRun} tone="teal" steps={runSteps} start={5} />
+        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {t.phaseOne.steps.map((step, index) => {
+            const isLast = index === t.phaseOne.steps.length - 1;
+
+            return (
+              <li key={step.title} className="flex flex-col gap-4 lg:pr-7">
+                <span className="font-display text-numeral font-light">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {/* Cuadro + línea: la línea sale del cuadro y cose la fase
+                    entera; la última flecha la cierra. */}
+                <span aria-hidden className="flex items-center">
+                  <span className="size-3.5 shrink-0 bg-accent" />
+                  <span className="h-px flex-1 bg-ink lg:-mr-7" />
+                  {isLast && (
+                    <ArrowRight className="size-3 shrink-0 lg:-ml-7" />
+                  )}
+                </span>
+                <h4 className="text-h4 font-semibold">{step.title}</h4>
+                <p className="text-body-sm">{step.body}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      {/* Fase 2 — el ciclo diario, sobre noche */}
+      <div
+        data-theme="universo"
+        className="flex flex-col gap-8 bg-surface p-8 text-ink lg:p-12"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h3 className="text-label font-semibold uppercase">
+            {t.phaseTwo.label}
+          </h3>
+          <p className="text-caption uppercase text-accent">
+            ({t.phaseTwo.note})
+          </p>
+        </div>
+
+        <ol className="flex flex-wrap items-stretch gap-4">
+          {t.phaseTwo.steps.map((step, index) => (
+            <li key={step.title} className="contents">
+              {index > 0 && (
+                <ArrowRight
+                  aria-hidden
+                  className="hidden size-6 shrink-0 self-center text-accent sm:block"
+                />
+              )}
+              <div className="flex flex-1 basis-60 flex-col gap-3 border-t-2 border-accent pt-5">
+                <span className="font-display text-h3 text-accent">
+                  {String(index + 5).padStart(2, "0")}
+                </span>
+                <h4 className="text-h4 font-medium">{step.title}</h4>
+                <p className="text-body-sm text-ink-muted">{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p className="flex items-center gap-3 text-caption uppercase text-ink-muted">
+          <RotateCcw aria-hidden className="size-4 shrink-0 text-accent" />
+          <span aria-hidden className="h-px flex-1 bg-hairline" />
+          {t.phaseTwo.loop}
+        </p>
       </div>
     </Section>
-  );
-}
-
-/** Paleta por fase: recuadro del icono, número y guion del rótulo. */
-const tones = {
-  blue: {
-    icon: "bg-tint-blue-bg text-tint-blue-fg",
-    number: "text-highlight",
-    dash: "bg-tint-blue-fg",
-  },
-  teal: {
-    icon: "bg-tint-teal-bg text-tint-teal-fg",
-    number: "text-tint-teal-fg",
-    dash: "bg-tint-teal-fg",
-  },
-} as const;
-
-type PhaseProps = {
-  label: string;
-  tone: keyof typeof tones;
-  steps: Step[];
-  /** Número del primer paso: la numeración es continua entre fases. */
-  start: number;
-};
-
-function Phase({ label, tone, steps, start }: PhaseProps) {
-  const { icon, number, dash } = tones[tone];
-
-  return (
-    <section>
-      <h3 className="flex items-center gap-3 text-body font-semibold text-brand">
-        <span aria-hidden className={cn("h-px w-8", dash)} />
-        {label}
-      </h3>
-
-      {/* Cada fase ocupa su propia fila completa: 4 columnas arriba, 3 abajo. */}
-      <ol
-        start={start}
-        className={cn(
-          "mt-6 grid gap-6 sm:grid-cols-2",
-          steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
-        )}
-      >
-        {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="rounded-card bg-surface p-6 shadow-card"
-          >
-            <div className="flex items-center gap-3">
-              {/* El número es decorativo: el orden ya lo da el `<ol>`. */}
-              <span
-                aria-hidden
-                className={cn(
-                  "text-h1 leading-none font-semibold opacity-30",
-                  number,
-                )}
-              >
-                {String(start + index).padStart(2, "0")}
-              </span>
-              <span
-                className={cn(
-                  "flex size-12 items-center justify-center rounded-panel",
-                  icon,
-                )}
-              >
-                <step.icon aria-hidden className="size-6" />
-              </span>
-            </div>
-
-            <h4 className="mt-5 text-body font-semibold text-brand">
-              {step.title}
-            </h4>
-            <p className="mt-3 text-body text-ink-subtle">{step.description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
   );
 }

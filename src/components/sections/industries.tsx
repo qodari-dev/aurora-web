@@ -1,71 +1,59 @@
-import {
-  Asterisk,
-  Building2,
-  ConciergeBell,
-  GraduationCap,
-  Landmark,
-  Store,
-  type LucideIcon,
-} from "lucide-react";
-
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import { anchors } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
-import { cn } from "@/lib/utils";
 
-/** Los tintes rotan por columna, como en el diseño. Son decorativos. */
-const tints = [
-  "bg-tint-violet-bg text-tint-violet-fg",
-  "bg-tint-blue-bg text-tint-blue-fg",
-  "bg-tint-teal-bg text-tint-teal-fg",
-];
-
+/**
+ * Industrias: una rejilla de seis con la primera en turquesa pleno, el sector
+ * donde Aurora ya opera. El `gap` de 1px sobre fondo `hairline` dibuja la
+ * cuadrícula sin bordes dobles.
+ */
 export async function Industries() {
-  const { industries: t } = await getDictionary();
-
-  /* TODO: iconos aproximados con lucide; el Figma usa unos propios. */
-  const items = [
-    { ...t.compensationFunds, icon: Building2 },
-    { ...t.health, icon: Asterisk },
-    { ...t.financial, icon: Landmark },
-    { ...t.retail, icon: Store },
-    { ...t.education, icon: GraduationCap },
-    { ...t.services, icon: ConciergeBell },
-  ] satisfies { title: string; description: string; icon: LucideIcon }[];
+  const dict = await getDictionary();
+  const t = dict.industries;
 
   return (
-    <Section id="industrias" className="bg-surface-alt">
-      <Eyebrow>{t.eyebrow}</Eyebrow>
+    <Section id={anchors.industries.slice(1)}>
+      <SectionRule labels={t.rule} accentFirst />
 
-      {/* `max-w` en `em`: mantiene el corte del diseño ("…se adapta a / tu
-          industria") y escala con el tamaño de fuente. */}
-      <h2 className="mt-5 max-w-[9.7em] text-h2 text-brand lg:text-h1">
-        {t.title}
-      </h2>
-
-      <p className="mt-5 max-w-xl text-body-lg text-ink-body">
-        {t.description}
-      </p>
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-        {items.map((item, index) => (
-          <article
-            key={item.title}
-            className="rounded-card bg-surface p-6 shadow-card lg:p-8"
-          >
-            <div
-              className={cn(
-                "flex size-14 items-center justify-center rounded-panel",
-                tints[index % tints.length],
-              )}
-            >
-              <item.icon aria-hidden className="size-7" />
-            </div>
-            <h3 className="mt-6 text-h4 text-brand">{item.title}</h3>
-            <p className="mt-3 text-body text-ink-subtle">{item.description}</p>
-          </article>
-        ))}
+      <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
+        <Titular
+          className="basis-[34rem]"
+          introAlign="end"
+          intro={t.intro}
+          protagonist={t.protagonist}
+          complement={t.complement}
+        />
+        <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
       </div>
+
+      <ul className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+        {t.items.map((item, index) => {
+          const isFeatured = index === 0;
+
+          return (
+            <li
+              key={item.title}
+              className={`flex min-h-44 flex-col gap-3.5 p-8 ${
+                isFeatured ? "bg-accent text-on-accent" : "bg-surface"
+              }`}
+            >
+              <span
+                className={`font-display text-h3 ${isFeatured ? "font-bold" : "text-accent"}`}
+              >
+                {String(index + 1).padStart(2, "0")}.
+              </span>
+              <h3 className="text-h4 font-semibold">{item.title}</h3>
+              <p
+                className={`text-body-sm ${isFeatured ? "" : "text-ink-muted"}`}
+              >
+                {item.body}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 }

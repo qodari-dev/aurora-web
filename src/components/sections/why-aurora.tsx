@@ -1,86 +1,99 @@
-import { ChartSpline, ShieldCheck, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import { ConversationFlow } from "@/components/sections/conversation-flow";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
+import { SectionRule } from "@/components/ui/section-rule";
+import { Titular } from "@/components/ui/titular";
+import { anchors } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
-import { cn } from "@/lib/utils";
 
-/** Los tintes son decorativos: dan variedad entre tarjetas, no codifican nada. */
-const tints = {
-  blue: "bg-tint-blue-bg text-tint-blue-fg",
-  teal: "bg-tint-teal-bg text-tint-teal-fg",
-  violet: "bg-tint-violet-bg text-tint-violet-fg",
-} as const;
-
+/**
+ * «Por qué Aurora»: los tres pilares y, debajo, el recorrido de una
+ * conversación en un bloque invertido (noche sobre platino).
+ */
 export async function WhyAurora() {
   const dict = await getDictionary();
-  const t = dict.whyAurora;
-
-  /* Los módulos del diagrama salen del mismo diccionario que las pestañas de
-     «Módulos de Aurora». Al añadir o renombrar uno allí, aquí se actualiza
-     solo; escribir la lista a mano acabaría desfasándose. */
-  const moduleNames = [
-    dict.growth.customerCare,
-    dict.growth.pqrs,
-    dict.workflows.schedule,
-    dict.workflows.certificates,
-    dict.workflows.procedures,
-    dict.workflows.collections,
-    dict.marketing.campaigns,
-    dict.marketing.leads,
-    dict.marketing.sales,
-  ].map((module) => module.title);
-
-  const cards = [
-    { ...t.autonomous, icon: Zap, tint: tints.blue },
-    /* TODO: el icono del diseño es una curva con destellos; `ChartSpline` es
-       lo más parecido en lucide. Cambiar si hay export propio. */
-    { ...t.realtime, icon: ChartSpline, tint: tints.teal },
-    { ...t.secure, icon: ShieldCheck, tint: tints.violet },
-  ] satisfies {
-    title: string;
-    description: string;
-    icon: LucideIcon;
-    tint: string;
-  }[];
+  const t = dict.why;
 
   return (
-    <Section id="porque-aurora">
-      <Eyebrow>{t.eyebrow}</Eyebrow>
+    <Section theme="lienzo" id={anchors.why.slice(1)}>
+      <SectionRule labels={t.rule} />
 
-      {/* El resalte va en un `span` de bloque: fuerza el salto de línea del
-          diseño sin depender de dónde caiga el ajuste automático. */}
-      <h2 className="mt-5 text-h2 text-brand lg:text-h1">
-        {t.titleLead}{" "}
-        <span className="block text-highlight">{t.titleHighlight}</span>
-      </h2>
-
-      <p className="mt-5 max-w-xl text-body-lg text-ink-body">
-        {t.description}
-      </p>
-
-      <div className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-16">
-        {cards.map((card) => (
-          <article
-            key={card.title}
-            className="rounded-panel border border-border bg-surface p-6 lg:p-8"
-          >
-            <div
-              className={cn(
-                "flex size-14 items-center justify-center rounded-panel",
-                card.tint,
-              )}
-            >
-              <card.icon aria-hidden className="size-7" />
-            </div>
-            <h3 className="mt-6 text-h4 text-brand">{card.title}</h3>
-            <p className="mt-3 text-body text-ink-subtle">{card.description}</p>
-          </article>
-        ))}
+      <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
+        <Titular
+          className="flex-1 basis-[32rem]"
+          intro={t.intro}
+          protagonist={t.protagonist}
+          complement={t.complement}
+        />
+        <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
       </div>
 
-      <ConversationFlow t={t.flow} modules={moduleNames} />
+      <ol className="grid gap-12 border-t border-ink pt-10 md:grid-cols-3">
+        {t.pillars.map((pillar, index) => (
+          <li key={pillar.title} className="flex flex-col gap-4">
+            <span className="font-display text-h2 font-extrabold text-accent">
+              {String(index + 1).padStart(2, "0")}.
+            </span>
+            <h3 className="text-h3">{pillar.title}</h3>
+            <p className="text-body">{pillar.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      {/* Bloque invertido: dentro de una sección clara, el recorrido se
+          cuenta sobre noche. `data-theme` basta para darle la vuelta a todos
+          los tokens de sus hijos. */}
+      <div
+        data-theme="universo"
+        className="flex flex-col gap-10 bg-surface p-8 text-ink lg:p-12"
+      >
+        <div className="flex flex-wrap items-start gap-6 lg:gap-12">
+          <div className="flex basis-72 flex-col gap-2">
+            <h3 className="font-display text-h3 uppercase">{t.flow.title}</h3>
+            <p className="text-caption uppercase text-ink-muted">
+              ({t.flow.note})
+            </p>
+          </div>
+          <p className="max-w-2xl flex-1 basis-96 text-body">{t.flow.body}</p>
+        </div>
+
+        <ol className="flex flex-wrap items-stretch gap-3">
+          {t.flow.steps.map((step, index) => {
+            /* El tercer paso es Aurora: va en turquesa pleno y con algo más
+               de ancho, porque es el nudo del recorrido. */
+            const isAurora = index === 2;
+
+            return (
+              <li
+                key={step.label}
+                className="contents"
+                aria-hidden={undefined}
+              >
+                {index > 0 && (
+                  <ArrowRight
+                    aria-hidden
+                    className="hidden size-6 shrink-0 self-center text-accent sm:block"
+                  />
+                )}
+                <div
+                  className={
+                    isAurora
+                      ? "flex flex-[1.4_1_14rem] flex-col gap-2 bg-accent p-5 text-on-accent"
+                      : "flex flex-1 basis-40 flex-col gap-2 border border-hairline p-5"
+                  }
+                >
+                  <span
+                    className={`text-caption uppercase ${isAurora ? "" : "text-accent"}`}
+                  >
+                    {String(index + 1).padStart(2, "0")}. {step.label}
+                  </span>
+                  <span className="text-body-sm">{step.body}</span>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </Section>
   );
 }

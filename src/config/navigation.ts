@@ -1,10 +1,11 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 
 /**
- * Enlaces del header. `labelKey` apunta a `nav` en los diccionarios, de modo
- * que añadir un enlace obliga a traducirlo en `es.json` y `en.json`.
+ * Enlaces del header y del footer. `labelKey` apunta a `nav` en los
+ * diccionarios, de modo que añadir un enlace obliga a traducirlo en `es.json`
+ * y `en.json`.
  *
- * `href` puede ser un ancla (`#seccion`) o una ruta interna (`/producto`);
+ * `href` puede ser un ancla (`#seccion`) o una ruta interna (`/privacidad`);
  * las rutas se prefijan con el idioma en `localizedHref`.
  */
 export type NavItem = {
@@ -12,33 +13,42 @@ export type NavItem = {
   href: string;
 };
 
-/** CTA secundario del hero. La sección deriva su `id` de aquí. */
-export const howItWorksHref = "#como-funciona";
+/** Anclas de las secciones de la portada. El `id` lo pone cada sección. */
+export const anchors = {
+  why: "#por-que",
+  overview: "#video",
+  howItWorks: "#como-funciona",
+  modules: "#modulos",
+  platform: "#plataforma",
+  industries: "#industrias",
+  security: "#seguridad",
+  faq: "#preguntas",
+} as const;
 
 /**
- * Pestañas de «Módulos de Aurora». La sección deriva de aquí el ancla de cada
- * pestaña, así que el orden importa. El footer las ofrece como enlaces
- * directos: son destinos útiles, pero los tres caen en la misma sección y por
- * eso no ocupan el header.
+ * Enlaces del header, en el orden en que aparecen en la página.
+ *
+ * Cinco destinos distintos: el canvas rotula el primero «Soluciones», pero
+ * esa etiqueta apuntaría a la misma sección que «Módulos», así que aquí cada
+ * enlace lleva a un sitio diferente. Cinco es el techo: a 1024px seis
+ * etiquetas ya no caben junto al logo y el CTA.
  */
-export const moduleTabs: NavItem[] = [
-  { labelKey: "customerService", href: "#atencion-al-cliente" },
-  { labelKey: "operations", href: "#operaciones" },
-  { labelKey: "marketing", href: "#marketing" },
+export const mainNav: NavItem[] = [
+  { labelKey: "modules", href: anchors.modules },
+  { labelKey: "howItWorks", href: anchors.howItWorks },
+  { labelKey: "insights", href: anchors.platform },
+  { labelKey: "industries", href: anchors.industries },
+  { labelKey: "faq", href: anchors.faq },
 ];
 
 /**
- * Enlaces del header: cuatro secciones distintas repartidas por la página, en
- * el orden en que aparecen. Son las preguntas que trae quien llega — qué hace,
- * cómo funciona, si sirve para lo mío, y las dudas sueltas.
- *
- * Cuatro es el techo: a 1024px cinco etiquetas dejan 25px de margen.
+ * Columna «Soluciones» del footer: los tres grupos de módulos. Los tres caen
+ * en la misma sección —ahí viven las pastillas— y por eso no ocupan header.
  */
-export const mainNav: NavItem[] = [
-  { labelKey: "solutions", href: "#modulos" },
-  { labelKey: "howItWorks", href: howItWorksHref },
-  { labelKey: "industries", href: "#industrias" },
-  { labelKey: "faq", href: "#preguntas" },
+export const solutionsNav: NavItem[] = [
+  { labelKey: "customerService", href: anchors.modules },
+  { labelKey: "operations", href: anchors.modules },
+  { labelKey: "sales", href: anchors.modules },
 ];
 
 /**
@@ -47,16 +57,21 @@ export const mainNav: NavItem[] = [
  * encontrar el mapa completo.
  */
 export const footerNav: NavItem[] = [
-  { labelKey: "howItWorks", href: howItWorksHref },
-  { labelKey: "insights", href: "#analiticas" },
-  { labelKey: "security", href: "#seguridad" },
-  { labelKey: "industries", href: "#industrias" },
-  { labelKey: "faq", href: "#preguntas" },
+  { labelKey: "howItWorks", href: anchors.howItWorks },
+  { labelKey: "industries", href: anchors.industries },
+  { labelKey: "insights", href: anchors.platform },
+  { labelKey: "security", href: anchors.security },
+  { labelKey: "faq", href: anchors.faq },
+];
+
+export const legalLinks: NavItem[] = [
+  { labelKey: "privacy", href: "/privacidad" },
+  { labelKey: "terms", href: "/terminos" },
 ];
 
 /**
- * CTA principal. Lo usan los cuatro botones «Agenda un demo» (header, menú
- * móvil, servicio al cliente y cierre), así que cambiar el destino aquí los
+ * CTA principal. Lo usan todos los botones «Agenda un demo» (header, menú
+ * móvil, hero, implementación y cierre), así que cambiar el destino aquí los
  * actualiza todos.
  *
  * Apunta a la página de reservas de Google Calendar. Si algún día se quiere
@@ -74,10 +89,6 @@ export const whatsappHref = "https://wa.me/573243008918";
 /**
  * Redes sociales del footer. Se muestran como iconos, así que `label` es el
  * texto accesible, no un texto visible.
- *
- * YouTube está retirado hasta que exista el canal; para reactivarlo basta
- * añadir `{ label: "YouTube", href: "…", icon: "youtube" }`, que el icono
- * sigue disponible en `brand-icons.tsx`.
  */
 export const socialLinks = [
   {
@@ -94,8 +105,3 @@ export const socialLinks = [
 
 /** Correo de contacto. No se traduce, así que no vive en los diccionarios. */
 export const contactEmail = "hello@linkaurora.com";
-
-export const legalLinks: NavItem[] = [
-  { labelKey: "privacy", href: "/privacidad" },
-  { labelKey: "terms", href: "/terminos" },
-];
