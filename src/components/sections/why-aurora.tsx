@@ -45,19 +45,21 @@ export async function WhyAurora() {
           los tokens de sus hijos. */}
       <div
         data-theme="universo"
-        className="flex flex-col gap-10 bg-surface p-8 text-ink lg:p-12"
+        className="flex flex-col gap-10 bg-surface p-8 text-ink lg:gap-12 lg:p-14"
       >
         <div className="flex flex-wrap items-start gap-6 lg:gap-12">
-          <div className="flex basis-72 flex-col gap-2">
-            <h3 className="font-display text-h3 uppercase">{t.flow.title}</h3>
-            <p className="text-caption uppercase text-ink-muted">
+          <div className="flex basis-80 flex-col gap-3">
+            <h3 className="font-display text-h3 font-extrabold uppercase">
+              {t.flow.title}
+            </h3>
+            <p className="text-label uppercase text-ink-muted">
               ({t.flow.note})
             </p>
           </div>
-          <p className="max-w-2xl flex-1 basis-96 text-body">{t.flow.body}</p>
+          <p className="max-w-2xl flex-1 basis-96 text-lead">{t.flow.body}</p>
         </div>
 
-        <ol className="flex flex-wrap items-stretch gap-3">
+        <ol className="flex flex-wrap items-stretch gap-4">
           {t.flow.steps.map((step, index) => {
             /* El tercer paso es Aurora: va en turquesa pleno y con algo más
                de ancho, porque es el nudo del recorrido. */
@@ -78,16 +80,16 @@ export async function WhyAurora() {
                 <div
                   className={
                     isAurora
-                      ? "flex flex-[1.4_1_14rem] flex-col gap-2 bg-accent p-5 text-on-accent"
-                      : "flex flex-1 basis-40 flex-col gap-2 border border-hairline p-5"
+                      ? "flex flex-[1.4_1_16rem] flex-col gap-3 bg-accent p-6 text-on-accent"
+                      : "flex flex-1 basis-48 flex-col gap-3 border border-hairline p-6"
                   }
                 >
                   <span
-                    className={`text-caption uppercase ${isAurora ? "" : "text-accent"}`}
+                    className={`text-label uppercase ${isAurora ? "" : "text-accent"}`}
                   >
                     {String(index + 1).padStart(2, "0")}. {step.label}
                   </span>
-                  <span className="text-body-sm">{step.body}</span>
+                  <span className="text-body">{step.body}</span>
                 </div>
               </li>
             );

@@ -1,5 +1,7 @@
 import { ArrowRight, RotateCcw } from "lucide-react";
 
+import { cn } from "@/lib/utils";
+
 import { Section } from "@/components/ui/section";
 import { SectionRule } from "@/components/ui/section-rule";
 import { Titular } from "@/components/ui/titular";
@@ -39,12 +41,21 @@ export async function HowItWorks() {
           <p className="text-caption uppercase">({t.phaseOne.note})</p>
         </div>
 
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Sin separación horizontal en escritorio: el aire entre columnas
+            lo pone el `pr` de cada paso, y así la línea de un paso llega
+            pegada al cuadro del siguiente. Es un único hilo de 01 a 04 con
+            la punta de flecha al final, como en el diseño; con `gap-x` la
+            línea se partía en cuatro trozos sueltos y la flecha quedaba
+            huérfana a mitad de camino. */}
+        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0">
           {t.phaseOne.steps.map((step, index) => {
             const isLast = index === t.phaseOne.steps.length - 1;
 
             return (
-              <li key={step.title} className="flex flex-col gap-4 lg:pr-7">
+              <li
+                key={step.title}
+                className={cn("flex flex-col gap-4", !isLast && "lg:pr-7")}
+              >
                 <span className="font-display text-numeral font-light">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -52,10 +63,10 @@ export async function HowItWorks() {
                     entera; la última flecha la cierra. */}
                 <span aria-hidden className="flex items-center">
                   <span className="size-3.5 shrink-0 bg-accent" />
-                  <span className="h-px flex-1 bg-ink lg:-mr-7" />
-                  {isLast && (
-                    <ArrowRight className="size-3 shrink-0 lg:-ml-7" />
-                  )}
+                  <span
+                    className={cn("h-px flex-1 bg-ink", !isLast && "lg:-mr-7")}
+                  />
+                  {isLast && <ArrowRight className="size-3 shrink-0" />}
                 </span>
                 <h4 className="text-h4 font-semibold">{step.title}</h4>
                 <p className="text-body-sm">{step.body}</p>
