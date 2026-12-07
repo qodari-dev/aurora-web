@@ -19,12 +19,23 @@ import { localizedHref } from "@/i18n/routing";
  * degradado sobre él no es estética: sin un fondo opaco bajo el texto, el
  * contraste cae por debajo de AA en los fotogramas claros.
  *
- * Encuadre: el video es 16:9 y la sección mide 820px de alto, así que por
- * encima de ~1458px de ancho `object-cover` empieza a recortarlo por arriba
- * y por abajo a partes iguales. A 1920px el recorte superior es de 126px y
- * la cabecera del chat —lo único que se lee en el fotograma— acababa justo
- * detrás del header. Anclar el encuadre arriba (`object-[62%_top]`) manda
- * todo el recorte al borde inferior, donde solo hay fondo.
+ * Encuadre: el video es 16:9 y la sección mide 820px de alto, de modo que
+ * solo a 1440px —el ancho del diseño— encaja justo. Más ancho que eso,
+ * `object-cover` lo amplía hasta cubrir y recorta por arriba y por abajo: a
+ * 1920px sobran 260px de alto y la tarjeta del chat, que ocupa el 77% del
+ * fotograma, se corta sí o sí por un lado o por el otro.
+ *
+ * El corte empieza exactamente a 1458px (820 × 16/9): por debajo manda el
+ * alto y solo se recorta de los lados, que es inofensivo. Por eso a partir
+ * de `2xl` —el primer salto por encima de ese número— el video deja de
+ * estirarse al ancho: se fija al alto de la sección (`h-full w-auto`) y se
+ * ancla a la derecha. Conserva su proporción, así que no se recorta nada en
+ * vertical a ningún ancho, y lo que queda libre a la izquierda es justo
+ * donde el degradado ya pinta noche opaca para que se lea el titular.
+ *
+ * El salto no puede ser antes: a 1024px un video de 1458 anclado a la
+ * derecha se le echa encima al titular. Y de paso el video deja de
+ * ampliarse más allá de 1458px, que un 1280 estirado a 2560 se ve blando.
  */
 export async function Hero({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
@@ -45,7 +56,7 @@ export async function Hero({ locale }: { locale: Locale }) {
         loop
         playsInline
         preload="metadata"
-        className="absolute inset-0 -z-20 size-full object-cover object-[62%_top]"
+        className="absolute inset-0 -z-20 size-full object-cover object-[62%_top] 2xl:left-auto 2xl:w-auto 2xl:max-w-none"
       />
       <span
         aria-hidden
