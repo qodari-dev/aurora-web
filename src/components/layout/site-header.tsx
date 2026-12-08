@@ -1,5 +1,4 @@
 import { HeaderShell } from "@/components/layout/header-shell";
-import { LocaleSwitch } from "@/components/layout/locale-switch";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
@@ -24,9 +23,6 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     href: localizedHref(locale, headerCta.href),
   };
 
-  /* Los dos canales de entrada, de menos a más compromiso: escribir por
-     WhatsApp es inmediato y anónimo; agendar un demo es ponerle fecha. Por
-     eso el turquesa se lo queda el segundo y WhatsApp va en contorno. */
   const whatsapp = {
     label: dict.nav.whatsapp,
     href: whatsappHref,
@@ -37,13 +33,12 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       <Container className="flex h-header items-center justify-between gap-6">
         <Logo locale={locale} label={dict.nav.home} className="h-6" />
 
-        {/* `xl` y no `lg`: medido en el navegador, a 1024px las cinco
-            etiquetas más el logo, el selector de idioma y el CTA suman unos
-            1050px y el botón se sale del contenedor. Hasta 1279px manda el
-            menú desplegable. */}
+        {/* Sin el selector de idioma el header cabe de nuevo a 1024px: cuatro
+            etiquetas, el CTA y el cuadro de WhatsApp suman unos 830px de los
+            976 disponibles. Por debajo manda el menú desplegable. */}
         <nav
           aria-label={dict.metadata.siteName}
-          className="hidden items-center gap-8 xl:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
           {items.map((item) => (
             <NavLink
@@ -56,39 +51,35 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 lg:gap-4">
-          <LocaleSwitch
-            locale={locale}
-            label={dict.nav.language}
-            className="hidden sm:flex"
-          />
+        <div className="flex items-center gap-3">
+          {/* Agendar es la acción que la página persigue, así que se queda el
+              turquesa y va primero. WhatsApp viene detrás, reducido a su
+              símbolo: es el canal de siempre, no hace falta anunciarlo con
+              palabras y así no hay dos cajas compitiendo por la mirada. El
+              glifo entra en blanco y se vuelve turquesa al pasar por encima,
+              junto con el contorno. */}
+          <Button
+            href={cta.href}
+            className="hidden whitespace-nowrap lg:inline-flex"
+          >
+            {cta.label}
+          </Button>
 
           <Button
             href={whatsapp.href}
             variant="outline"
-            className="hidden whitespace-nowrap xl:inline-flex"
+            aria-label={whatsapp.label}
+            title={whatsapp.label}
+            className="hidden size-12 border-hairline px-0 lg:inline-flex"
           >
-            <WhatsappIcon className="size-4 text-accent" />
-            {whatsapp.label}
-          </Button>
-
-          <Button
-            href={cta.href}
-            className="hidden whitespace-nowrap xl:inline-flex"
-          >
-            {cta.label}
+            <WhatsappIcon className="size-5" />
           </Button>
 
           <MobileNav
             items={items}
             cta={cta}
             whatsapp={whatsapp}
-            locale={locale}
-            labels={{
-              open: dict.nav.openMenu,
-              close: dict.nav.closeMenu,
-              language: dict.nav.language,
-            }}
+            labels={{ open: dict.nav.openMenu, close: dict.nav.closeMenu }}
           />
         </div>
       </Container>

@@ -1,3 +1,6 @@
+import { ArrowRight } from "lucide-react";
+
+import { NavLink } from "@/components/ui/nav-link";
 import { Section } from "@/components/ui/section";
 import { SectionRule } from "@/components/ui/section-rule";
 import { Titular } from "@/components/ui/titular";
@@ -41,6 +44,23 @@ export async function Overview() {
               </li>
             ))}
           </ol>
+
+          {/* El video sigue un día de operación, y un día no da para los once
+              módulos. En vez de rehacerlo con todos —serían dos minutos de
+              desfile en lugar de una historia—, la sección dice cuáles no
+              salen y manda a verlos. Lo que se demuestra es el panel; los
+              módulos son la lista de lo que ese panel hace. */}
+          <div className="flex flex-col items-start gap-3 border-t border-hairline pt-6">
+            <p className="text-body-sm text-ink-muted">{t.beyond.body}</p>
+
+            <NavLink
+              href={anchors.modules}
+              className="inline-flex items-center gap-2 text-label uppercase transition-colors hover:text-accent"
+            >
+              {t.beyond.link}
+              <ArrowRight aria-hidden className="size-4 text-accent" />
+            </NavLink>
+          </div>
         </div>
 
         {/* `basis` enorme para que el video se quede con el espacio sobrante

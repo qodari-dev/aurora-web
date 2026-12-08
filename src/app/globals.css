@@ -141,6 +141,24 @@
     }
   }
 
+  /* El motivo de píxeles de la marca: una luz turquesa sube por la escalera,
+     celda a celda, y deja la rampa como estaba. El retardo de cada celda es
+     su diagonal (fila + columna), así la onda viaja en la misma dirección en
+     que la rampa va de apagado a encendido. Barre en 0,8 s y descansa casi
+     tres: es un latido, no un letrero. */
+  --animate-pixel-wave: pixel-wave 3.6s ease-in-out infinite;
+
+  @keyframes pixel-wave {
+    0%,
+    70%,
+    100% {
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.85;
+    }
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;

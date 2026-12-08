@@ -122,6 +122,10 @@
         "label": "Answers"
       }
     ],
+    "beyond": {
+      "body": "The video follows one day and five modules. The other six — Surveys, Certificates, Employment agency, Marketing, Custom orders and Opportunities — work the same way: same panel, same data, same rules.",
+      "link": "See all 11 modules"
+    },
     "caption": "Answers, books, certifies, files, sells and charges · Without leaving WhatsApp or your website chat",
     "posterAlt": "Still from Aurora's main video: the service dashboard with the day's conversations",
     "stats": [
@@ -289,14 +293,24 @@
       "protagonist": "Aurora",
       "complement": "Puts it to work",
       "body": "Aurora pulls verified data from your core systems through APIs and uses it in every conversation. Before showing sensitive information, it verifies the person's identity.",
-      "systems": [
-        "CRM",
-        "ERP",
-        "Document managers",
-        "Databases",
-        "WhatsApp Business",
-        "Web chat"
-      ],
+      "sources": {
+        "label": "Where the data comes from",
+        "items": [
+          "CRM",
+          "ERP",
+          "Document managers",
+          "Databases",
+          "Your own APIs"
+        ]
+      },
+      "channels": {
+        "label": "Where it answers",
+        "items": [
+          "WhatsApp Business",
+          "Web chat"
+        ]
+      },
+      "note": "Your system not on the list? If it has an API, Aurora connects to it. Nothing that already works has to change.",
       "caption": "Live data, no risk · from the Service video",
       "imageAlt": "Caja Aralia chat: Aurora verifies identity with a code before looking up the monthly allowance"
     },

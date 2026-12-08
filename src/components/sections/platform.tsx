@@ -34,16 +34,37 @@ export async function Platform() {
 
           <p className="text-lead">{integration.body}</p>
 
-          <ul className="flex flex-wrap gap-2">
-            {integration.systems.map((system) => (
-              <li
-                key={system}
-                className="border border-ink px-3.5 py-2.5 text-label uppercase"
-              >
-                {system}
-              </li>
+          {/* Las seis etiquetas iban en una sola fila y mezclaban dos cosas
+              distintas: de dónde lee Aurora y por dónde habla. Separadas y
+              con título, la fila deja de ser relleno y responde a la pregunta
+              que de verdad se hace quien lee: «¿se conecta con lo mío?». */}
+          <div className="flex flex-col gap-6">
+            {[integration.sources, integration.channels].map((block) => (
+              <div key={block.label} className="flex flex-col gap-3">
+                <p className="text-caption uppercase text-ink-muted">
+                  <span aria-hidden className="text-accent">
+                    /
+                  </span>{" "}
+                  {block.label}
+                </p>
+
+                <ul className="flex flex-wrap gap-2">
+                  {block.items.map((item) => (
+                    <li
+                      key={item}
+                      className="border border-ink px-3.5 py-2.5 text-label uppercase"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+
+            <p className="border-l-2 border-rule pl-4 text-body-sm">
+              {integration.note}
+            </p>
+          </div>
         </div>
 
         <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col bg-night">

@@ -122,6 +122,10 @@
         "label": "Responde"
       }
     ],
+    "beyond": {
+      "body": "El video sigue un día y cinco módulos. Los otros seis —Encuestas, Certificados, Agencia de empleo, Marketing, Pedidos a la medida y Oportunidades— trabajan igual: mismo panel, mismos datos, mismas reglas.",
+      "link": "Ver los 11 módulos"
+    },
     "caption": "Atiende, agenda, certifica, tramita, vende y cobra · Sin salir de WhatsApp ni del chat de tu web",
     "posterAlt": "Fragmento del video principal de Aurora: el panel de atención con las conversaciones del día",
     "stats": [
@@ -289,14 +293,24 @@
       "protagonist": "Aurora",
       "complement": "Los pone a trabajar",
       "body": "Aurora consulta datos verificados de tus sistemas principales vía API y los usa en cada conversación. Antes de mostrar información sensible, verifica la identidad de la persona.",
-      "systems": [
-        "CRM",
-        "ERP",
-        "Gestores documentales",
-        "Bases de datos",
-        "WhatsApp Business",
-        "Chat web"
-      ],
+      "sources": {
+        "label": "De dónde salen los datos",
+        "items": [
+          "CRM",
+          "ERP",
+          "Gestores documentales",
+          "Bases de datos",
+          "APIs propias"
+        ]
+      },
+      "channels": {
+        "label": "Por dónde atiende",
+        "items": [
+          "WhatsApp Business",
+          "Chat web"
+        ]
+      },
+      "note": "¿Tu sistema no está en la lista? Si expone una API, Aurora se conecta. No hay que cambiar nada de lo que ya funciona.",
       "caption": "Datos en vivo, sin riesgos · del video Atención",
       "imageAlt": "Chat de Caja Aralia: Aurora verifica la identidad con un código antes de consultar la cuota monetaria"
     },

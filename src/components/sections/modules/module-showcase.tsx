@@ -29,6 +29,9 @@ type ModuleShowcaseProps = {
   labels: { list: string; next: string; play: string; cardIntro: string };
 };
 
+/** `3` → `04`: el ordinal de la lista, con el cero del diseño. */
+const numeral = (index: number) => String(index + 1).padStart(2, "0");
+
 export function ModuleShowcase({
   cards,
   groups,
@@ -80,29 +83,40 @@ export function ModuleShowcase({
   );
   const current = cards[index];
   const next = cards[(index + 1) % cards.length];
+  const groupLabel = groups.find((group) => group.key === current.group)?.label;
 
   return (
     <div className="flex flex-col gap-10 lg:gap-12">
-      {/* Las pastillas van agrupadas por familia: once botones seguidos no
-          dicen nada, y agrupados se leen como el mapa de la plataforma. */}
+      {/* El mapa de la plataforma, no una nube de pastillas: una columna por
+          familia, un módulo por fila y su número delante. Once pastillas
+          sueltas se leían como etiquetas de blog; en columnas numeradas se
+          leen como el índice de lo que hace Aurora, y el turquesa de la fila
+          activa dice sin ambigüedad qué video se está viendo.
+
+          Las columnas solo se abren a partir de `lg`: por debajo es una sola
+          lista, así ninguna familia queda huérfana a media rejilla. El
+          separador de 1px lo pinta el fondo del contenedor a través del
+          `gap`, que es lo único que funciona igual con columnas de 2, 5 y 4
+          filas. */}
       <div
         role="group"
         aria-label={labels.list}
-        className="grid gap-8 border-t border-hairline pt-7 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-px border border-hairline bg-hairline lg:grid-cols-3"
       >
         {groups.map((group) => (
-          <div key={group.key} className="flex flex-col gap-4">
-            <p className="text-label uppercase">
+          <div key={group.key} className="flex flex-col bg-surface">
+            <p className="border-b border-hairline px-5 py-3.5 text-caption uppercase text-ink-muted">
               <span aria-hidden className="text-accent">
                 /
               </span>{" "}
               {group.label}
             </p>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col py-2">
               {cards
-                .filter((card) => card.group === group.key)
-                .map((card) => {
+                .map((card, position) => ({ card, position }))
+                .filter(({ card }) => card.group === group.key)
+                .map(({ card, position }) => {
                   const isActive = card.id === selected;
 
                   return (
@@ -112,13 +126,24 @@ export function ModuleShowcase({
                       aria-pressed={isActive}
                       onClick={() => choose(card.id)}
                       className={cn(
-                        "h-11 border px-4 text-label uppercase transition-colors",
+                        "flex items-center gap-3.5 px-5 py-3 text-left transition-colors",
                         isActive
-                          ? "border-accent bg-accent font-semibold text-on-accent"
-                          : "border-ink-muted text-ink hover:border-accent hover:text-accent",
+                          ? "bg-accent text-on-accent"
+                          : "text-ink hover:bg-ink/5 hover:text-accent",
                       )}
                     >
-                      {card.label}
+                      <span
+                        /* Ancho fijo y no `tabular-nums`: Mortend no trae
+                           cifras de ancho tabular, y sin la caja el `11`
+                           corría su etiqueta a la izquierda. */
+                        className={cn(
+                          "w-6 shrink-0 font-display text-label",
+                          isActive ? "text-on-accent/70" : "text-ink-muted",
+                        )}
+                      >
+                        {numeral(position)}
+                      </span>
+                      <span className="text-label uppercase">{card.label}</span>
                     </button>
                   );
                 })}
@@ -144,16 +169,24 @@ export function ModuleShowcase({
 
       <div
         aria-live="polite"
-        className="flex flex-wrap items-center gap-6 lg:gap-12"
+        className="flex flex-wrap items-start gap-6 lg:gap-12"
       >
-        <Titular
-          as="p"
-          size="card"
-          className="basis-80"
-          intro={labels.cardIntro}
-          protagonist={current.name}
-          complement={current.tag}
-        />
+        <div className="flex basis-80 flex-col gap-3">
+          {/* La posición en la lista y la familia: quien llega rodando por la
+              página sabe dónde está sin volver a mirar arriba. */}
+          <p className="text-caption uppercase text-ink-muted">
+            <span className="text-accent">{numeral(index)}</span> /{" "}
+            {numeral(cards.length - 1)} · {groupLabel}
+          </p>
+
+          <Titular
+            as="p"
+            size="card"
+            intro={labels.cardIntro}
+            protagonist={current.name}
+            complement={current.tag}
+          />
+        </div>
 
         <p className="flex-1 basis-72 whitespace-pre-line text-lead">
           {current.copy}

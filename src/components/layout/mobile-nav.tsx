@@ -3,27 +3,18 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { LocaleSwitch } from "@/components/layout/locale-switch";
 import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
-import type { Locale } from "@/i18n/config";
 
 type MobileNavProps = {
   items: { label: string; href: string }[];
   cta: { label: string; href: string };
   whatsapp: { label: string; href: string };
-  locale: Locale;
-  labels: { open: string; close: string; language: string };
+  labels: { open: string; close: string };
 };
 
-export function MobileNav({
-  items,
-  cta,
-  whatsapp,
-  locale,
-  labels,
-}: MobileNavProps) {
+export function MobileNav({ items, cta, whatsapp, labels }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   // Bloquea el scroll de fondo y permite cerrar con Escape.
@@ -44,7 +35,7 @@ export function MobileNav({
   }, [isOpen]);
 
   return (
-    <div className="xl:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={isOpen}
@@ -82,7 +73,7 @@ export function MobileNav({
           <div
             id="mobile-nav-panel"
             data-theme="universo"
-            className="fixed inset-x-0 top-header bottom-0 z-40 overflow-y-auto border-t border-hairline bg-surface px-6 py-8 text-ink xl:hidden"
+            className="fixed inset-x-0 top-header bottom-0 z-40 overflow-y-auto border-t border-hairline bg-surface px-6 py-8 text-ink lg:hidden"
           >
             <nav className="flex flex-col">
               {items.map((item) => (
@@ -119,12 +110,6 @@ export function MobileNav({
                 {whatsapp.label}
               </Button>
             </div>
-
-            <LocaleSwitch
-              locale={locale}
-              label={labels.language}
-              className="mt-8"
-            />
           </div>,
           document.body,
         )}
