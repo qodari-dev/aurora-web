@@ -101,7 +101,10 @@ export function ModuleShowcase({
       <div
         role="group"
         aria-label={labels.list}
-        className="grid gap-px border border-hairline bg-hairline lg:grid-cols-3"
+        /* 12px, `radius-m`: la rejilla es un bloque. El `overflow-hidden`
+           recorta las columnas, que llegan a sangre, para que ninguna se
+           salga por la esquina; los separadores de 1px siguen rectos. */
+        className="grid gap-px overflow-hidden rounded-md border border-hairline bg-hairline lg:grid-cols-3"
       >
         {groups.map((group) => (
           <div key={group.key} className="flex flex-col bg-surface">
@@ -125,8 +128,11 @@ export function ModuleShowcase({
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => choose(card.id)}
+                      /* 8px, `radius-s`, la medida de la fila seleccionada.
+                         Va en la base y no solo en el estado activo para que
+                         el relleno del hover tenga la misma curva. */
                       className={cn(
-                        "flex items-center gap-3.5 px-5 py-3 text-left transition-colors",
+                        "flex items-center gap-3.5 rounded-sm px-5 py-3 text-left transition-colors",
                         isActive
                           ? "bg-accent text-on-accent"
                           : "text-ink hover:bg-ink/5 hover:text-accent",
@@ -195,7 +201,7 @@ export function ModuleShowcase({
         <button
           type="button"
           onClick={() => choose(next.id)}
-          className="inline-flex h-12 items-center gap-3 border border-ink px-5 font-display text-label font-bold uppercase text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex h-12 items-center gap-3 rounded-sm border border-ink px-5 font-display text-label font-bold uppercase text-ink transition-colors hover:border-accent hover:text-accent"
         >
           {labels.next}
           <ArrowRight aria-hidden className="size-4 text-accent" />

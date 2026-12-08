@@ -3,16 +3,19 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * Botón de la marca: rectángulo vivo, Mortend en caja alta y una sola altura
- * por tamaño. No hay radio ni sombra: la jerarquía la dan el relleno y el
- * contorno, no el relieve.
+ * Botón de la marca: Mortend en caja alta, una sola altura por tamaño y las
+ * esquinas a 8px —`radius-s` del sistema de diseño, la medida de botones y
+ * campos; no son píldora—. No hay sombra: la jerarquía la dan el relleno y el
+ * contorno, no el relieve. El radio va en la base y no en cada variante para
+ * que el anillo de foco siga la misma curva también en `quiet`, que no tiene
+ * caja.
  */
 
 export type ButtonVariant = "primary" | "outline" | "quiet";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-3 text-center font-display text-label font-bold uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-3 rounded-sm text-center font-display text-label font-bold uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   /** Acción principal. El turquesa solo se usa aquí y en los acentos. */

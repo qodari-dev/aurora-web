@@ -30,7 +30,11 @@ export async function Industries() {
         <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
       </div>
 
-      <ul className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+      {/* 12px, `radius-m`, con `overflow-hidden` para que las celdas, que
+          llegan a sangre, se recorten en las cuatro esquinas. Los
+          separadores de 1px que pinta el fondo a través del `gap` siguen
+          rectos. */}
+      <ul className="grid gap-px overflow-hidden rounded-md border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
         {t.items.map((item, index) => {
           const isFeatured = index === 0;
 

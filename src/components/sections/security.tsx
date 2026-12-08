@@ -56,7 +56,11 @@ export async function Security({ locale }: { locale: Locale }) {
           <p className="max-w-md flex-1 basis-80 text-lead">{t.lead}</p>
         </div>
 
-        <ul className="grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
+        {/* 12px, `radius-m`, con `overflow-hidden` para que las celdas, que
+            llegan a sangre, se recorten en las cuatro esquinas. Los
+            separadores de 1px que pinta el fondo a través del `gap` siguen
+            rectos. */}
+        <ul className="grid gap-px overflow-hidden rounded-md border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
           {t.items.map((item, index) => {
             const Icon = securityIcons[index];
 
@@ -110,7 +114,7 @@ export async function Security({ locale }: { locale: Locale }) {
         {/* Cierre de la banda: el único CTA entre el hero y el pie. */}
         <div
           data-theme="universo"
-          className="flex flex-wrap items-center justify-between gap-6 bg-surface p-6 text-ink sm:p-10 lg:px-12"
+          className="flex flex-wrap items-center justify-between gap-6 rounded-md bg-surface p-6 text-ink sm:p-10 lg:px-12"
         >
           <div className="flex flex-col gap-2">
             <p className="font-display text-h3 uppercase">

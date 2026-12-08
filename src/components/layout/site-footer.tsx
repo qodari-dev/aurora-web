@@ -89,7 +89,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
                     <NavLink
                       href={social.href}
                       aria-label={social.label}
-                      className="inline-flex size-9 items-center justify-center border border-hairline transition-colors hover:border-accent hover:text-accent"
+                      className="inline-flex size-9 items-center justify-center rounded-sm border border-hairline transition-colors hover:border-accent hover:text-accent"
                     >
                       <Icon className="size-4" />
                     </NavLink>

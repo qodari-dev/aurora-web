@@ -52,7 +52,9 @@ export async function Platform() {
                   {block.items.map((item) => (
                     <li
                       key={item}
-                      className="border border-ink px-3.5 py-2.5 text-label uppercase"
+                      /* 4px, `radius-xs`: la pieza más pequeña de la escala
+                         son estas etiquetas (CRM, ERP, WhatsApp…). */
+                      className="rounded-xs border border-ink px-3.5 py-2.5 text-label uppercase"
                     >
                       {item}
                     </li>
@@ -67,7 +69,11 @@ export async function Platform() {
           </div>
         </div>
 
-        <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col bg-night">
+        {/* 16px, `radius-l`, el mismo radio que el marco de video: las dos
+            capturas de producto son piezas de ese tamaño. El `overflow-hidden`
+            es lo que recorta la imagen, que llega a sangre contra el borde
+            superior del bloque. */}
+        <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col overflow-hidden rounded-lg bg-night">
           <Image
             src="/product/datos-en-vivo.webp"
             alt={integration.imageAlt}
@@ -85,7 +91,7 @@ export async function Platform() {
       {/* `wrap-reverse`: en escritorio la captura va a la izquierda, pero al
           apilar en móvil el texto debe quedar primero. */}
       <div className="flex flex-wrap-reverse items-center gap-10 lg:gap-14">
-        <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col bg-night">
+        <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col overflow-hidden rounded-lg bg-night">
           <Image
             src="/product/mide-y-mejora.webp"
             alt={analytics.imageAlt}

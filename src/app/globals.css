@@ -121,8 +121,19 @@
   --text-caption--font-weight: 500;
 
   /* --- Radios ------------------------------------------------------------
-     La marca es de esquinas vivas: no hay `rounded-*` en la página. El único
-     radio es el del píxel del motivo. */
+     Escala escalonada: a mayor pieza, mayor radio. Chips 4, botones y campos
+     8, tarjetas y bloques 12, video e imágenes 16. Nada pasa de 16 y los
+     botones no son píldora. Lo que va a sangre —secciones, hero, header,
+     footer— y las líneas siguen rectos.
+
+     En el sistema de diseño la escala se llama radius-xs/s/m/l. Aquí se
+     nombra xs/sm/md/lg porque en Tailwind v4 `rounded-s` y `rounded-l` son
+     utilidades de lado (inicio e izquierda), no de tamaño. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  /* Solo los cuadros del motivo de píxeles: 12px de lado, radio de 3. */
   --radius-pixel: 3px;
 
   /* --- Layout ------------------------------------------------------------ */

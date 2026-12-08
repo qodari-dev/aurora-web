@@ -43,7 +43,8 @@ export function ConsentBanner({ labels, policyHref }: ConsentBannerProps) {
     >
       <div
         data-theme="universo"
-        className="mx-auto flex max-w-3xl flex-col gap-5 border border-hairline bg-surface p-6 text-ink sm:flex-row sm:items-center sm:gap-8"
+        /* 12px, `radius-m`: es una tarjeta flotante, no una franja a sangre. */
+        className="mx-auto flex max-w-3xl flex-col gap-5 rounded-md border border-hairline bg-surface p-6 text-ink sm:flex-row sm:items-center sm:gap-8"
       >
         <div className="flex-1">
           <p className="font-display text-label uppercase">{labels.title}</p>

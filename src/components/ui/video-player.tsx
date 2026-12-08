@@ -53,7 +53,10 @@ export function VideoPlayer({
 
   return (
     <figure className={cn("m-0 flex flex-col gap-3", className)}>
-      <div className="relative aspect-video w-full overflow-hidden bg-black">
+      {/* 16px, `radius-l`: el marco de video es la pieza más grande de la
+          escala. El `overflow-hidden` ya estaba y es lo que recorta el video,
+          la imagen de portada y el botón de play contra la esquina. */}
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
         {isPlaying ? (
           /* En los dos casos la reproducción nace de un gesto: el clic en
              play, o el cambio de módulo. El bucle silencioso solo se activa
@@ -81,7 +84,7 @@ export function VideoPlayer({
               type="button"
               aria-label={playAriaLabel}
               onClick={() => setPlayedByClick(true)}
-              className="absolute bottom-6 left-6 inline-flex h-13 items-center gap-3 bg-accent px-6 font-display text-label font-bold uppercase text-on-accent transition-colors hover:bg-accent/85"
+              className="absolute bottom-6 left-6 inline-flex h-13 items-center gap-3 rounded-sm bg-accent px-6 font-display text-label font-bold uppercase text-on-accent transition-colors hover:bg-accent/85"
             >
               <Play aria-hidden className="size-4 fill-current" />
               {playLabel} · {duration}

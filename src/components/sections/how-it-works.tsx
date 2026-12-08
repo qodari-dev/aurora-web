@@ -79,7 +79,7 @@ export async function HowItWorks() {
       {/* Fase 2 — el ciclo diario, sobre noche */}
       <div
         data-theme="universo"
-        className="flex flex-col gap-8 bg-surface p-8 text-ink lg:p-12"
+        className="flex flex-col gap-8 rounded-md bg-surface p-8 text-ink lg:p-12"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <h3 className="text-label font-semibold uppercase">
