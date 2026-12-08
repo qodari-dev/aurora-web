@@ -492,8 +492,7 @@
   },
   "closing": {
     "intro": "See how AI agents",
-    "protagonistSolid": "Transfo",
-    "protagonistFade": "rm",
+    "protagonist": "Transform",
     "complement": "Your operation",
     "body": "Book a personalised demo and show us your operation. We will show you exactly where Aurora creates value in your company.",
     "cta": "Book a demo",

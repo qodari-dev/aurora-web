@@ -86,7 +86,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           <Titular
             as="h1"
             size="h1"
-            ruled
+            ruled="intro"
             intro={t.intro}
             protagonist={t.protagonist}
             complement={t.complement}

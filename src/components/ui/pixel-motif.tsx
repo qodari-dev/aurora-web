@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils";
  * turquesa pleno. Es decoración pura (`aria-hidden`), y la rampa de color la
  * fija el tema de la sección.
  *
- * Sobre la rampa viaja una luz: cada celda encendida lleva un velo turquesa
- * que se enciende y se apaga con un retardo igual al de su diagonal, así el
- * destello sube por la escalera en el mismo sentido en que la rampa pasa de
- * apagado a encendido. No es un GIF a propósito: así no pesa nada, toma el
- * color del tema de cada sección, se ve nítido en cualquier pantalla y se
- * detiene solo cuando el sistema pide menos movimiento.
+ * Una onda lo recorre: cada celda se encoge y se apaga al pasar, con un
+ * retardo igual al de su diagonal, de modo que el movimiento sube por la
+ * escalera en el mismo sentido en que la rampa pasa de apagado a encendido.
+ * No es un GIF a propósito: así no pesa nada, toma el color del tema de cada
+ * sección, se ve nítido en cualquier pantalla y se detiene solo cuando el
+ * sistema pide menos movimiento.
  */
 
 /** Cada celda, de arriba abajo: nivel de la rampa o `null` si va vacía. */
@@ -34,7 +34,7 @@ const ramp = {
 const COLUMNS = 4;
 
 /** Milisegundos entre una diagonal y la siguiente. */
-const STEP = 110;
+const STEP = 140;
 
 export function PixelMotif({ className }: { className?: string }) {
   return (
@@ -44,23 +44,19 @@ export function PixelMotif({ className }: { className?: string }) {
       style={{ gridAutoRows: "12px" }}
     >
       {cells.map((cell, index) => {
+        if (!cell) return <span key={index} className="block size-3" />;
+
         const diagonal = Math.floor(index / COLUMNS) + (index % COLUMNS);
 
         return (
           <span
             key={index}
             className={cn(
-              "relative block size-3 rounded-pixel",
-              cell && ramp[cell],
+              "block size-3 animate-pixel-wave rounded-pixel",
+              ramp[cell],
             )}
-          >
-            {cell && (
-              <span
-                className="absolute inset-0 animate-pixel-wave rounded-pixel bg-turquoise"
-                style={{ animationDelay: `${diagonal * STEP}ms` }}
-              />
-            )}
-          </span>
+            style={{ animationDelay: `${diagonal * STEP}ms` }}
+          />
         );
       })}
     </div>

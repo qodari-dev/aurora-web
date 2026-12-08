@@ -61,7 +61,15 @@
      móvil sin saltos. El primer valor es el tamaño a 375px, el último el del
      diseño. Los tamaños de titular siguen la estructura de la marca
      (intro / protagonista / complemento). */
-  --text-display: clamp(2.5rem, 1.1rem + 6vw, 4.5rem); /* 40 → 72 */
+  /* El `min` es un tope de seguridad, no parte de la escala: por debajo de
+     unos 740px manda, y evita que una palabra larga del cierre —«Transforman»
+     mide 10,5 veces el cuerpo— se salga de la pantalla y deje la página con
+     barra horizontal. Por encima de ese ancho no interviene y la escala es la
+     del manual. */
+  --text-display: min(
+    calc(9vw - 5px),
+    clamp(2.5rem, 1.1rem + 6vw, 4.5rem)
+  ); /* 40 → 72 */
   --text-display--line-height: 0.92;
   --text-display--font-weight: 800;
 
@@ -141,21 +149,27 @@
     }
   }
 
-  /* El motivo de píxeles de la marca: una luz turquesa sube por la escalera,
-     celda a celda, y deja la rampa como estaba. El retardo de cada celda es
-     su diagonal (fila + columna), así la onda viaja en la misma dirección en
-     que la rampa va de apagado a encendido. Barre en 0,8 s y descansa casi
-     tres: es un latido, no un letrero. */
-  --animate-pixel-wave: pixel-wave 3.6s ease-in-out infinite;
+  /* El motivo de píxeles de la marca: una onda recorre la escalera y cada
+     celda se encoge y se apaga a su paso, con el mismo par —opacidad y
+     escala— que late en el punto del filete. El retardo de cada celda es su
+     diagonal (fila + columna), así la onda viaja en la misma dirección en
+     que la rampa va de apagado a encendido.
+
+     Se anima la celda y no un velo encima: un velo turquesa sobre las celdas
+     que ya son turquesa pleno no se ve, y la mitad baja del motivo se
+     quedaba quieta. Empieza y termina en reposo, de modo que al cargar no
+     hay salto y con `prefers-reduced-motion` queda en su sitio. */
+  --animate-pixel-wave: pixel-wave 3.2s ease-in-out infinite;
 
   @keyframes pixel-wave {
     0%,
-    70%,
     100% {
-      opacity: 0;
+      opacity: 1;
+      transform: scale(1);
     }
-    35% {
-      opacity: 0.85;
+    45% {
+      opacity: 0.15;
+      transform: scale(0.55);
     }
   }
 

@@ -52,8 +52,13 @@ type TitularProps = {
   size?: TitularSize;
   /** Etiqueta del elemento. Solo debe haber un `h1` por página. */
   as?: "h1" | "h2" | "h3" | "p";
-  /** Línea fina que sale de la intro y llega al final del bloque. */
-  ruled?: boolean;
+  /**
+   * Línea fina que sale de una de las líneas del titular y llega al final del
+   * bloque. `intro` es la del manual de componentes; `complement` la de la
+   * portada del manual —«VISUAL ────»—, donde el filete arranca pegado a la
+   * última palabra y se lleva todo el ancho que sobra.
+   */
+  ruled?: "intro" | "complement";
   /**
    * Alinea la intro a la derecha, como en «Aurora se adapta a tu /
    * INDUSTRIA». El bloque se encoge a su línea más larga para que ese borde
@@ -70,7 +75,7 @@ export function Titular({
   complement,
   size = "h1",
   as: Tag = "h2",
-  ruled = false,
+  ruled,
   introAlign = "start",
   className,
 }: TitularProps) {
@@ -89,10 +94,15 @@ export function Titular({
         )}
       >
         {intro}
-        {ruled && <span aria-hidden className="h-px flex-1 bg-ink-muted" />}
+        {ruled === "intro" && (
+          <span aria-hidden className="h-px flex-1 bg-ink-muted" />
+        )}
       </span>
 
-      <span className={cn("font-extrabold", scale.protagonist)}>
+      {/* `break-words`: red de seguridad para una palabra que no quepa ni al
+          cuerpo más pequeño. Parte fea, pero menos que una barra de scroll
+          horizontal en toda la página. */}
+      <span className={cn("font-extrabold break-words", scale.protagonist)}>
         {protagonist}
       </span>
     </>
@@ -123,9 +133,13 @@ export function Titular({
           className={cn(
             "font-bold tracking-[0.02em] text-accent",
             scale.complement,
+            ruled === "complement" && "flex items-center gap-4 self-stretch",
           )}
         >
           {complement}
+          {ruled === "complement" && (
+            <span aria-hidden className="h-px flex-1 bg-rule" />
+          )}
         </span>
       )}
     </Tag>

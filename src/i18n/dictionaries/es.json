@@ -492,8 +492,7 @@
   },
   "closing": {
     "intro": "Descubre cómo los agentes de IA",
-    "protagonistSolid": "Transfor",
-    "protagonistFade": "man",
+    "protagonist": "Transforman",
     "complement": "Tu operación",
     "body": "Agenda un demo personalizado y muéstranos tu operación. Te enseñamos exactamente dónde Aurora genera valor en tu empresa.",
     "cta": "Agenda un demo",
