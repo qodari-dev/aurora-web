@@ -11,7 +11,8 @@
     "closeMenu": "Cerrar menú",
     "cta": "Agenda un demo",
     "whatsapp": "Escríbenos",
-    "solutions": "Soluciones",
+    "why": "Por qué Aurora",
+    "overview": "Un día con Aurora",
     "modules": "Módulos",
     "howItWorks": "Cómo funciona",
     "industries": "Industrias",
@@ -507,10 +508,9 @@
   },
   "footer": {
     "tagline": "Convergencia que impulsa nuevas posibilidades. Agentes de IA que atienden, tramitan y cobran, conectados a los sistemas que ya usas.",
-    "solutions": "Soluciones",
-    "discover": "Conoce Aurora",
+    "platform": "Plataforma",
+    "adoption": "Implementación",
     "legal": "Legal",
-    "site": "linkaurora.com",
     "copyright": "© {year} Aurora. Todos los derechos reservados."
   },
   "consent": {

@@ -11,7 +11,8 @@
     "closeMenu": "Close menu",
     "cta": "Book a demo",
     "whatsapp": "Message us",
-    "solutions": "Solutions",
+    "why": "Why Aurora",
+    "overview": "A day with Aurora",
     "modules": "Modules",
     "howItWorks": "How it works",
     "industries": "Industries",
@@ -507,10 +508,9 @@
   },
   "footer": {
     "tagline": "Convergence that opens new possibilities. AI agents that answer, process requests and collect, connected to the systems you already use.",
-    "solutions": "Solutions",
-    "discover": "About Aurora",
+    "platform": "Platform",
+    "adoption": "Implementation",
     "legal": "Legal",
-    "site": "linkaurora.com",
     "copyright": "© {year} Aurora. All rights reserved."
   },
   "consent": {

@@ -43,24 +43,26 @@ export const mainNav: NavItem[] = [
 ];
 
 /**
- * Columna «Soluciones» del footer: los tres grupos de módulos. Los tres caen
- * en la misma sección —ahí viven las pastillas— y por eso no ocupan header.
+ * Las dos columnas de navegación del footer son, juntas, el mapa completo de
+ * la portada: las ocho secciones, cada una una sola vez. El header solo lleva
+ * cuatro; aquí no hay límite de espacio y es donde se espera el mapa.
+ *
+ * La primera columna reemplaza a la de «Soluciones», que listaba los tres
+ * grupos de módulos —atención, operaciones, marketing y ventas— apuntando los
+ * tres a `#modulos`: tres enlaces al mismo sitio, y las tres secciones que
+ * faltaban —por qué, el video y los módulos— sin enlace en todo el footer.
  */
-export const solutionsNav: NavItem[] = [
-  { labelKey: "customerService", href: anchors.modules },
-  { labelKey: "operations", href: anchors.modules },
-  { labelKey: "sales", href: anchors.modules },
+export const platformNav: NavItem[] = [
+  { labelKey: "why", href: anchors.why },
+  { labelKey: "overview", href: anchors.overview },
+  { labelKey: "modules", href: anchors.modules },
+  { labelKey: "insights", href: anchors.platform },
 ];
 
-/**
- * Columna «Conoce Aurora» del footer. Cubre las secciones que el header deja
- * fuera por espacio: el footer no tiene ese límite y es donde se espera
- * encontrar el mapa completo.
- */
-export const footerNav: NavItem[] = [
+/** Segunda columna del footer: lo que se pregunta al adoptarla. */
+export const adoptionNav: NavItem[] = [
   { labelKey: "howItWorks", href: anchors.howItWorks },
   { labelKey: "industries", href: anchors.industries },
-  { labelKey: "insights", href: anchors.platform },
   { labelKey: "security", href: anchors.security },
   { labelKey: "faq", href: anchors.faq },
 ];
@@ -87,20 +89,22 @@ export const headerCta = {
 /** Canal comercial de WhatsApp. El número debe ir sin espacios ni símbolos. */
 export const whatsappHref = "https://wa.me/573243008918";
 
+/** El mismo número, legible. Es lo que se ve en la barra de contacto. */
+export const whatsappNumber = "+57 324 300 8918";
+
 /**
  * Redes sociales del footer. Se muestran como iconos, así que `label` es el
  * texto accesible, no un texto visible.
+ *
+ * WhatsApp ya no está aquí: el número vive en la barra de contacto, donde se
+ * puede leer y copiar. Un icono al mismo enlace, a dos dedos de distancia, era
+ * el mismo destino dos veces.
  */
 export const socialLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/linkaurora",
     icon: "linkedin",
-  },
-  {
-    label: "WhatsApp",
-    href: whatsappHref,
-    icon: "whatsapp",
   },
 ] as const;
 

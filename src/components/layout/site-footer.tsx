@@ -1,4 +1,4 @@
-import { Globe, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { CookiePreferencesLink } from "@/components/consent/cookie-preferences-link";
 import { LocaleSwitch } from "@/components/layout/locale-switch";
@@ -8,21 +8,21 @@ import { AuroraLogo } from "@/components/ui/logo";
 import { NavLink } from "@/components/ui/nav-link";
 import { PixelMotif } from "@/components/ui/pixel-motif";
 import {
+  adoptionNav,
   contactEmail,
-  footerNav,
   legalLinks,
+  platformNav,
   socialLinks,
-  solutionsNav,
+  whatsappHref,
+  whatsappNumber,
   type NavItem,
 } from "@/config/navigation";
-import { siteUrl } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/routing";
 
 const socialIcons = {
   linkedin: LinkedinIcon,
-  whatsapp: WhatsappIcon,
 } as const;
 
 /**
@@ -41,8 +41,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
     }));
 
   const columns = [
-    { title: t.solutions, links: toLinks(solutionsNav) },
-    { title: t.discover, links: toLinks(footerNav) },
+    { title: t.platform, links: toLinks(platformNav) },
+    { title: t.adoption, links: toLinks(adoptionNav) },
   ];
 
   return (
@@ -57,15 +57,12 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 
             <p className="max-w-sm text-body-sm text-ink-muted">{t.tagline}</p>
 
-            {/* Barra de contacto del membrete: una línea turquesa debajo. */}
+            {/*
+              Barra de contacto del membrete: una línea turquesa debajo. Dos
+              canales por los que escribir, y no el dominio del propio sitio
+              —el membrete lo lleva porque se imprime; aquí ya estás dentro—.
+            */}
             <div className="flex flex-wrap items-center gap-6 border-b border-rule pb-2 text-label">
-              <NavLink
-                href={siteUrl.origin}
-                className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-              >
-                <Globe aria-hidden className="size-4 text-accent" />
-                {t.site}
-              </NavLink>
               <a
                 href={`mailto:${contactEmail}`}
                 className="inline-flex items-center gap-2 transition-colors hover:text-accent"
@@ -73,6 +70,13 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
                 <Mail aria-hidden className="size-4 text-accent" />
                 {contactEmail}
               </a>
+              <NavLink
+                href={whatsappHref}
+                className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+              >
+                <WhatsappIcon aria-hidden className="size-4 text-accent" />
+                {whatsappNumber}
+              </NavLink>
             </div>
 
             <ul className="flex items-center gap-4">
