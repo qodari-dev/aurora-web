@@ -96,15 +96,19 @@ export const whatsappNumber = "+57 324 300 8918";
  * Redes sociales del footer. Se muestran como iconos, así que `label` es el
  * texto accesible, no un texto visible.
  *
- * WhatsApp ya no está aquí: el número vive en la barra de contacto, donde se
- * puede leer y copiar. Un icono al mismo enlace, a dos dedos de distancia, era
- * el mismo destino dos veces.
+ * WhatsApp repite el enlace de la barra de contacto. Es a propósito: un solo
+ * cuadro suelto deja la esquina vacía, y dos sostienen la fila.
  */
 export const socialLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/linkaurora",
     icon: "linkedin",
+  },
+  {
+    label: "WhatsApp",
+    href: whatsappHref,
+    icon: "whatsapp",
   },
 ] as const;
 

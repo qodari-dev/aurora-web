@@ -23,6 +23,7 @@ import { localizedHref } from "@/i18n/routing";
 
 const socialIcons = {
   linkedin: LinkedinIcon,
+  whatsapp: WhatsappIcon,
 } as const;
 
 /**
