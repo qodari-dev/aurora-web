@@ -95,7 +95,10 @@ export function Titular({
       >
         {intro}
         {ruled === "intro" && (
-          <span aria-hidden className="h-px flex-1 bg-ink-muted" />
+          /* Turquesa y no el gris del manual de componentes: el único titular
+             con filete en la intro es el del hero, y allí el filete va sobre
+             el video. En gris desaparecía. */
+          <span aria-hidden className="h-px flex-1 bg-rule" />
         )}
       </span>
 
