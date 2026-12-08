@@ -19,7 +19,9 @@ export async function Industries() {
 
       <div className="flex flex-wrap items-end justify-between gap-8 lg:gap-12">
         <Titular
-          className="basis-[34rem]"
+          /* `max-w` y no `basis`: con un ancho fijo la intro se alineaba a
+             544px, 139px más allá de «Industria», y se leía torcida. */
+          className="max-w-[34rem]"
           introAlign="end"
           intro={t.intro}
           protagonist={t.protagonist}

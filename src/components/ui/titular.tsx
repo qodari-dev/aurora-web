@@ -54,7 +54,12 @@ type TitularProps = {
   as?: "h1" | "h2" | "h3" | "p";
   /** Línea fina que sale de la intro y llega al final del bloque. */
   ruled?: boolean;
-  /** Alinea la intro a la derecha, como en «Aurora se adapta a tu / INDUSTRIA». */
+  /**
+   * Alinea la intro a la derecha, como en «Aurora se adapta a tu /
+   * INDUSTRIA». El bloque se encoge a su línea más larga para que ese borde
+   * derecho exista: si no, la intro se alinea con el ancho que le toque en la
+   * rejilla y queda flotando a la derecha de todo, sin nada debajo.
+   */
   introAlign?: "start" | "end";
   className?: string;
 };
@@ -71,16 +76,14 @@ export function Titular({
 }: TitularProps) {
   const scale = sizes[size];
 
-  return (
-    <Tag
-      className={cn(
-        "flex flex-col items-start gap-2 font-display uppercase text-ink",
-        className,
-      )}
-    >
+  /* `self-stretch` y no `w-full`, igual que en el manual: estirarse en el eje
+     cruzado da el mismo ancho, pero no entra en el cálculo de `w-fit` del
+     bloque que lo envuelve cuando la intro va a la derecha. */
+  const head = (
+    <>
       <span
         className={cn(
-          "flex w-full items-center gap-3 font-normal tracking-[0.02em]",
+          "flex items-center gap-3 self-stretch font-normal tracking-[0.02em]",
           scale.intro,
           introAlign === "end" && "justify-end",
         )}
@@ -92,6 +95,28 @@ export function Titular({
       <span className={cn("font-extrabold", scale.protagonist)}>
         {protagonist}
       </span>
+    </>
+  );
+
+  return (
+    <Tag
+      className={cn(
+        "flex flex-col items-start gap-2 font-display uppercase text-ink",
+        className,
+      )}
+    >
+      {/* Con la intro a la derecha, intro y protagonista van en una caja
+          aparte que se encoge a la más ancha de las dos. Así «Aurora se
+          adapta a tu» termina justo donde termina «Industria» y el remate se
+          lee como lo que es. El complemento se queda fuera a propósito: es la
+          única línea que parte en dos, y dentro de la caja estiraba el ancho
+          hasta el máximo del bloque, que es lo que dejaba la intro flotando
+          sin nada debajo. */}
+      {introAlign === "end" ? (
+        <span className="flex w-fit flex-col gap-2">{head}</span>
+      ) : (
+        head
+      )}
 
       {complement && (
         <span
