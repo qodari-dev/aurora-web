@@ -498,6 +498,13 @@
     "cta": "Agenda un demo",
     "secondaryCta": "Escríbenos por WhatsApp"
   },
+  "legal": {
+    "rule": [
+      "Legal"
+    ],
+    "updated": "Última actualización",
+    "contents": "Contenido"
+  },
   "footer": {
     "tagline": "Convergencia que impulsa nuevas posibilidades. Agentes de IA que atienden, tramitan y cobran, conectados a los sistemas que ya usas.",
     "solutions": "Soluciones",

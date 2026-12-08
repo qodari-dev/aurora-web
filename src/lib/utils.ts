@@ -46,6 +46,11 @@ const twMerge = extendTailwindMerge({
         "pixel-60",
       ],
       font: ["display", "support", "corporate", "sans"],
+      // Anchos de contenedor (`--container-*`). Sin declararlo, `max-w-page`
+      // no se reconocía como parte del grupo `max-w` y sobrevivía junto a
+      // cualquier `max-w-*` que intentara estrecharlo: ganaba el orden del
+      // CSS, no la última clase.
+      container: ["page"],
       radius: ["pixel"],
       spacing: ["header", "section"],
     },

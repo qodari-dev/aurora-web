@@ -498,6 +498,13 @@
     "cta": "Book a demo",
     "secondaryCta": "Message us on WhatsApp"
   },
+  "legal": {
+    "rule": [
+      "Legal"
+    ],
+    "updated": "Last updated",
+    "contents": "Contents"
+  },
   "footer": {
     "tagline": "Convergence that opens new possibilities. AI agents that answer, process requests and collect, connected to the systems you already use.",
     "solutions": "Solutions",
