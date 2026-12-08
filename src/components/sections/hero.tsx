@@ -19,23 +19,20 @@ import { localizedHref } from "@/i18n/routing";
  * degradado sobre él no es estética: sin un fondo opaco bajo el texto, el
  * contraste cae por debajo de AA en los fotogramas claros.
  *
- * Encuadre: el video es 16:9 y la sección mide 820px de alto, de modo que
- * solo a 1440px —el ancho del diseño— encaja justo. Más ancho que eso,
- * `object-cover` lo amplía hasta cubrir y recorta por arriba y por abajo: a
- * 1920px sobran 260px de alto y la tarjeta del chat, que ocupa el 77% del
- * fotograma, se corta sí o sí por un lado o por el otro.
+ * Encuadre: el video es 16:9 y el hero mide 820px de alto, así que a 1440px
+ * —el ancho del diseño— encaja justo. El corte vertical empieza a 1458px
+ * (820 × 16/9), y por encima de ese ancho la sección crece con la pantalla
+ * en lugar de dejar el video corto: `56.25vw` es exactamente la altura que
+ * pide un 16:9, de modo que a cualquier ancho el video cubre sin recortar
+ * casi nada. El `min` con `100vh` es el tope: en una ventana más baja que
+ * ancha manda la ventana, y el hero nunca pasa de una pantalla.
  *
- * El corte empieza exactamente a 1458px (820 × 16/9): por debajo manda el
- * alto y solo se recorta de los lados, que es inofensivo. Por eso a partir
- * de `2xl` —el primer salto por encima de ese número— el video deja de
- * estirarse al ancho: se fija al alto de la sección (`h-full w-auto`) y se
- * ancla a la derecha. Conserva su proporción, así que no se recorta nada en
- * vertical a ningún ancho, y lo que queda libre a la izquierda es justo
- * donde el degradado ya pinta noche opaca para que se lea el titular.
- *
- * El salto no puede ser antes: a 1024px un video de 1458 anclado a la
- * derecha se le echa encima al titular. Y de paso el video deja de
- * ampliarse más allá de 1458px, que un 1280 estirado a 2560 se ve blando.
+ * Antes el video se fijaba al alto y se anclaba a la derecha a partir de
+ * `2xl`, para no recortar la tarjeta del chat. Pero a 2560px eso dejaba
+ * 1100px de negro liso a la izquierda y el titular flotando en medio de la
+ * nada: se arreglaba un recorte de video a cambio de romper la composición.
+ * Creciendo en alto no hay que elegir: el video cubre de borde a borde y el
+ * recorte se queda en el margen de un 16:9 contra la altura de la ventana.
  */
 export async function Hero({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
@@ -44,7 +41,7 @@ export async function Hero({ locale }: { locale: Locale }) {
   return (
     <section
       data-theme="universo"
-      className="relative isolate flex min-h-[38rem] flex-col overflow-hidden bg-night text-ink lg:min-h-[51.25rem]"
+      className="relative isolate flex min-h-[38rem] flex-col overflow-hidden bg-night text-ink lg:min-h-[51.25rem] 2xl:min-h-[min(56.25vw,100vh)]"
     >
       <video
         role="img"
@@ -56,7 +53,7 @@ export async function Hero({ locale }: { locale: Locale }) {
         loop
         playsInline
         preload="metadata"
-        className="absolute inset-0 -z-20 size-full object-cover object-[62%_top] 2xl:left-auto 2xl:w-auto 2xl:max-w-none"
+        className="absolute inset-0 -z-20 size-full object-cover object-[62%_top]"
       />
       <span
         aria-hidden
