@@ -88,7 +88,7 @@ export function ModuleShowcase({
   return (
     <div className="flex flex-col gap-10 lg:gap-12">
       {/* El mapa de la plataforma, no una nube de pastillas: una columna por
-          familia, un módulo por fila y su número delante. Once pastillas
+          familia, un módulo por fila y su número delante. Doce pastillas
           sueltas se leían como etiquetas de blog; en columnas numeradas se
           leen como el índice de lo que hace Aurora, y el turquesa de la fila
           activa dice sin ambigüedad qué video se está viendo.
@@ -96,7 +96,7 @@ export function ModuleShowcase({
           Las columnas solo se abren a partir de `lg`: por debajo es una sola
           lista, así ninguna familia queda huérfana a media rejilla. El
           separador de 1px lo pinta el fondo del contenedor a través del
-          `gap`, que es lo único que funciona igual con columnas de 2, 5 y 4
+          `gap`, que es lo único que funciona igual con columnas de 3, 5 y 4
           filas. */}
       <div
         role="group"

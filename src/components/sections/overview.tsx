@@ -45,7 +45,7 @@ export async function Overview() {
             ))}
           </ol>
 
-          {/* El video sigue un día de operación, y un día no da para los once
+          {/* El video sigue un día de operación, y un día no da para los doce
               módulos. En vez de rehacerlo con todos —serían dos minutos de
               desfile en lugar de una historia—, la sección dice cuáles no
               salen y manda a verlos. Lo que se demuestra es el panel; los

@@ -124,8 +124,8 @@
       }
     ],
     "beyond": {
-      "body": "El video sigue un día y cinco módulos. Los otros seis —Encuestas, Certificados, Agencia de empleo, Marketing, Pedidos a la medida y Oportunidades— trabajan igual: mismo panel, mismos datos, mismas reglas.",
-      "link": "Ver los 11 módulos"
+      "body": "El video sigue un día y cinco módulos. Los otros siete —PQRS, Encuestas, Certificados, Agencia de empleo, Marketing, Pedidos a la medida y Oportunidades— trabajan igual: mismo panel, mismos datos, mismas reglas.",
+      "link": "Ver los 12 módulos"
     },
     "caption": "Atiende, agenda, certifica, tramita, vende y cobra · Sin salir de WhatsApp ni del chat de tu web",
     "posterAlt": "Fragmento del video principal de Aurora: el panel de atención con las conversaciones del día",
@@ -136,7 +136,7 @@
         "label": "Atención sin horarios ni filas"
       },
       {
-        "value": "11",
+        "value": "12",
         "accent": "",
         "label": "Módulos en una sola plataforma; activas solo los que necesitas"
       },
@@ -206,7 +206,7 @@
   "modules": {
     "rule": [
       "Módulos",
-      "11 videos"
+      "12 videos"
     ],
     "intro": "Una plataforma",
     "protagonist": "Modular",
@@ -221,6 +221,12 @@
         "name": "Atención",
         "tag": "Con IA y tu equipo",
         "copy": "Responde 24/7 con lo que tú le enseñas.\nY pasa a una persona cuando hace falta."
+      },
+      "pqrs": {
+        "label": "PQRS",
+        "name": "PQRS",
+        "tag": "Con radicado y plazos",
+        "copy": "Radica a cualquier hora, con número y fecha límite.\nY ningún caso se vence en silencio."
       },
       "encuestas": {
         "label": "Encuestas",

@@ -1,5 +1,5 @@
 /**
- * Los once módulos de Aurora y el video que muestra cada uno.
+ * Los doce módulos de Aurora y el video que muestra cada uno.
  *
  * Aquí vive solo lo que no se traduce: el identificador, el grupo al que
  * pertenece y los archivos. El nombre, la etiqueta y el texto están en los
@@ -16,6 +16,7 @@ export type ModuleGroup = "customerService" | "operations" | "sales";
 
 export type ModuleId =
   | "atencion"
+  | "pqrs"
   | "encuestas"
   | "certificados"
   | "tramites"
@@ -37,6 +38,7 @@ export type ModuleMedia = {
 /** El orden manda: es el de las pastillas y el del botón «siguiente módulo». */
 export const modules: ModuleMedia[] = [
   { id: "atencion", group: "customerService", duration: "0:44" },
+  { id: "pqrs", group: "customerService", duration: "0:44" },
   { id: "encuestas", group: "customerService", duration: "0:44" },
   { id: "certificados", group: "operations", duration: "0:39" },
   { id: "tramites", group: "operations", duration: "0:39" },

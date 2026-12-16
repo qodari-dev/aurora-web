@@ -124,8 +124,8 @@
       }
     ],
     "beyond": {
-      "body": "The video follows one day and five modules. The other six — Surveys, Certificates, Employment agency, Marketing, Custom orders and Opportunities — work the same way: same panel, same data, same rules.",
-      "link": "See all 11 modules"
+      "body": "The video follows one day and five modules. The other seven — Cases, Surveys, Certificates, Employment agency, Marketing, Custom orders and Opportunities — work the same way: same panel, same data, same rules.",
+      "link": "See all 12 modules"
     },
     "caption": "Answers, books, certifies, files, sells and charges · Without leaving WhatsApp or your website chat",
     "posterAlt": "Still from Aurora's main video: the service dashboard with the day's conversations",
@@ -136,7 +136,7 @@
         "label": "Service with no opening hours and no queues"
       },
       {
-        "value": "11",
+        "value": "12",
         "accent": "",
         "label": "Modules on a single platform; turn on only the ones you need"
       },
@@ -206,7 +206,7 @@
   "modules": {
     "rule": [
       "Modules",
-      "11 videos"
+      "12 videos"
     ],
     "intro": "One platform",
     "protagonist": "Modular",
@@ -221,6 +221,12 @@
         "name": "Service",
         "tag": "With AI and your team",
         "copy": "It answers 24/7 with what you teach it.\nAnd hands over to a person when needed."
+      },
+      "pqrs": {
+        "label": "Cases",
+        "name": "Cases",
+        "tag": "With a reference and deadlines",
+        "copy": "People file at any hour and get a reference and a due date.\nAnd nothing falls due in silence."
       },
       "encuestas": {
         "label": "Surveys",

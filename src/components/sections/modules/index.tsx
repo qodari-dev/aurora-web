@@ -13,7 +13,7 @@ import { anchors } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
- * «Una plataforma modular»: las once pastillas y el video del módulo elegido
+ * «Una plataforma modular»: las doce pastillas y el video del módulo elegido
  * (variante B del diseño: la lista arriba y el video a todo el ancho).
  *
  * El servidor arma las tarjetas —texto traducido + rutas de los archivos— y
