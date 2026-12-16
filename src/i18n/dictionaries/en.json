@@ -44,7 +44,7 @@
     "cta": "Book a demo",
     "secondaryCta": "Watch the video",
     "channels": "WhatsApp · Web chat · Connected to your systems",
-    "videoAlt": "Aurora answers, certifies, books, processes requests, sells and collects over WhatsApp throughout the day"
+    "videoAlt": "Aurora answers, certifies, books, processes requests, files cases, sells and collects over WhatsApp throughout the day"
   },
   "why": {
     "rule": [
@@ -111,6 +111,10 @@
         "label": "Processes"
       },
       {
+        "time": "12:05 P.M.",
+        "label": "Files"
+      },
+      {
         "time": "1:20 P.M.",
         "label": "Sells"
       },
@@ -124,10 +128,10 @@
       }
     ],
     "beyond": {
-      "body": "The video follows one day and five modules. The other seven — Cases, Surveys, Certificates, Employment agency, Marketing, Custom orders and Opportunities — work the same way: same panel, same data, same rules.",
+      "body": "The video follows one day and seven modules. The other five — Surveys, Employment agency, Marketing, Custom orders and Opportunities — work the same way: same panel, same data, same rules.",
       "link": "See all 12 modules"
     },
-    "caption": "Answers, books, certifies, files, sells and charges · Without leaving WhatsApp or your website chat",
+    "caption": "Answers, books, certifies, processes, files, sells and charges · Without leaving WhatsApp or your website chat",
     "posterAlt": "Still from Aurora's main video: the service dashboard with the day's conversations",
     "stats": [
       {

@@ -44,7 +44,7 @@
     "cta": "Agenda un demo",
     "secondaryCta": "Ver el video",
     "channels": "WhatsApp · Chat web · Conectado a tus sistemas",
-    "videoAlt": "Aurora atiende, certifica, agenda, tramita, vende y cobra por WhatsApp a lo largo del día"
+    "videoAlt": "Aurora atiende, certifica, agenda, tramita, radica PQRS, vende y cobra por WhatsApp a lo largo del día"
   },
   "why": {
     "rule": [
@@ -111,6 +111,10 @@
         "label": "Tramita"
       },
       {
+        "time": "12:05 P.M.",
+        "label": "Radica"
+      },
+      {
         "time": "1:20 P.M.",
         "label": "Vende"
       },
@@ -124,10 +128,10 @@
       }
     ],
     "beyond": {
-      "body": "El video sigue un día y cinco módulos. Los otros siete —PQRS, Encuestas, Certificados, Agencia de empleo, Marketing, Pedidos a la medida y Oportunidades— trabajan igual: mismo panel, mismos datos, mismas reglas.",
+      "body": "El video sigue un día y siete módulos. Los otros cinco —Encuestas, Agencia de empleo, Marketing, Pedidos a la medida y Oportunidades— trabajan igual: mismo panel, mismos datos, mismas reglas.",
       "link": "Ver los 12 módulos"
     },
-    "caption": "Atiende, agenda, certifica, tramita, vende y cobra · Sin salir de WhatsApp ni del chat de tu web",
+    "caption": "Atiende, agenda, certifica, tramita, radica, vende y cobra · Sin salir de WhatsApp ni del chat de tu web",
     "posterAlt": "Fragmento del video principal de Aurora: el panel de atención con las conversaciones del día",
     "stats": [
       {

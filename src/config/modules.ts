@@ -65,7 +65,7 @@ export const moduleVideo = (id: ModuleId) => `/videos/modules/${id}.mp4`;
 export const modulePoster = (id: ModuleId) =>
   `/videos/posters/modules/${id}.webp`;
 
-/** Video de fondo del hero: 26 s, en bucle y sin audio. */
+/** Video de fondo del hero: 28 s, en bucle y sin audio. */
 export const heroVideo = {
   src: "/videos/hero-loop.mp4",
   poster: "/videos/posters/hero-loop.webp",
