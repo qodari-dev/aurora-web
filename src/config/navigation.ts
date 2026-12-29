@@ -87,10 +87,10 @@ export const headerCta = {
 } satisfies NavItem;
 
 /** Canal comercial de WhatsApp. El número debe ir sin espacios ni símbolos. */
-export const whatsappHref = "https://wa.me/573243008918";
+export const whatsappHref = "https://wa.me/573241245866";
 
 /** El mismo número, legible. Es lo que se ve en la barra de contacto. */
-export const whatsappNumber = "+57 324 300 8918";
+export const whatsappNumber = "+57 324 124 5866";
 
 /**
  * Redes sociales del footer. Se muestran como iconos, así que `label` es el

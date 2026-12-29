@@ -8,13 +8,8 @@ import { VideoPlayer } from "@/components/ui/video-player";
 import type { ModuleGroup, ModuleId } from "@/config/modules";
 import { cn } from "@/lib/utils";
 
-export type ModuleCard = {
-  id: ModuleId;
-  group: ModuleGroup;
-  duration: string;
+export type ModuleClip = {
   label: string;
-  name: string;
-  tag: string;
   copy: string;
   video: string;
   poster: string;
@@ -22,11 +17,28 @@ export type ModuleCard = {
   playAriaLabel: string;
 };
 
+export type ModuleCard = {
+  id: ModuleId;
+  group: ModuleGroup;
+  duration: string;
+  label: string;
+  name: string;
+  tag: string;
+  /** Casi siempre uno. Con más, aparece el selector sobre el video. */
+  clips: ModuleClip[];
+};
+
 type ModuleShowcaseProps = {
   cards: ModuleCard[];
   groups: { key: ModuleGroup; label: string }[];
   initial: ModuleId;
-  labels: { list: string; next: string; play: string; cardIntro: string };
+  labels: {
+    list: string;
+    clips: string;
+    next: string;
+    play: string;
+    cardIntro: string;
+  };
 };
 
 /** `3` → `04`: el ordinal de la lista, con el cero del diseño. */
@@ -39,6 +51,7 @@ export function ModuleShowcase({
   labels,
 }: ModuleShowcaseProps) {
   const [selected, setSelected] = useState<ModuleId>(initial);
+  const [clipIndex, setClipIndex] = useState(0);
 
   /*
    * Los videos se reproducen solos, en silencio y en bucle, pero no desde la
@@ -74,6 +87,12 @@ export function ModuleShowcase({
      aunque la sección aún no hubiera llegado al umbral. */
   const choose = (id: ModuleId) => {
     setSelected(id);
+    setClipIndex(0);
+    setAutoPlay(true);
+  };
+
+  const chooseClip = (position: number) => {
+    setClipIndex(position);
     setAutoPlay(true);
   };
 
@@ -82,13 +101,14 @@ export function ModuleShowcase({
     cards.findIndex((card) => card.id === selected),
   );
   const current = cards[index];
+  const clip = current.clips[clipIndex];
   const next = cards[(index + 1) % cards.length];
   const groupLabel = groups.find((group) => group.key === current.group)?.label;
 
   return (
     <div className="flex flex-col gap-10 lg:gap-12">
       {/* El mapa de la plataforma, no una nube de pastillas: una columna por
-          familia, un módulo por fila y su número delante. Doce pastillas
+          familia, un módulo por fila y su número delante. Las pastillas
           sueltas se leían como etiquetas de blog; en columnas numeradas se
           leen como el índice de lo que hace Aurora, y el turquesa de la fila
           activa dice sin ambigüedad qué video se está viendo.
@@ -96,7 +116,7 @@ export function ModuleShowcase({
           Las columnas solo se abren a partir de `lg`: por debajo es una sola
           lista, así ninguna familia queda huérfana a media rejilla. El
           separador de 1px lo pinta el fondo del contenedor a través del
-          `gap`, que es lo único que funciona igual con columnas de 3, 5 y 4
+          `gap`, que es lo único que funciona igual con columnas de 3, 5 y 3
           filas. */}
       <div
         role="group"
@@ -160,16 +180,40 @@ export function ModuleShowcase({
 
       {/* `key`: al cambiar de módulo se monta un reproductor nuevo, así el
           video anterior se detiene y el nuevo empieza desde el principio. */}
-      <div ref={stage}>
+      <div ref={stage} className="flex flex-col gap-4">
+        {current.clips.length > 1 && (
+          <div
+            role="group"
+            aria-label={labels.clips.replace("{module}", current.label)}
+            className="flex flex-wrap gap-2"
+          >
+            {current.clips.map((option, position) => (
+              <button
+                key={option.video}
+                type="button"
+                aria-pressed={position === clipIndex}
+                onClick={() => chooseClip(position)}
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-sm border px-5 text-label uppercase transition-colors",
+                  position === clipIndex
+                    ? "border-accent bg-accent text-on-accent"
+                    : "border-hairline text-ink hover:border-accent hover:text-accent",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        )}
         <VideoPlayer
-          key={current.id}
+          key={clip.video}
           autoPlay={autoPlay}
-          src={current.video}
-          poster={current.poster}
-          posterAlt={current.posterAlt}
+          src={clip.video}
+          poster={clip.poster}
+          posterAlt={clip.posterAlt}
           duration={current.duration}
           playLabel={labels.play}
-          playAriaLabel={current.playAriaLabel}
+          playAriaLabel={clip.playAriaLabel}
         />
       </div>
 
@@ -195,7 +239,7 @@ export function ModuleShowcase({
         </div>
 
         <p className="flex-1 basis-72 whitespace-pre-line text-lead">
-          {current.copy}
+          {clip.copy}
         </p>
 
         <button

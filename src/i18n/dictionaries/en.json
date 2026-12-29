@@ -128,8 +128,8 @@
       }
     ],
     "beyond": {
-      "body": "The video follows one day and seven modules. The other five — Surveys, Employment agency, Marketing, Custom orders and Opportunities — work the same way: same panel, same data, same rules.",
-      "link": "See all 12 modules"
+      "body": "The video follows one day and seven modules. The other four — Surveys, Employment agency, Marketing and Sales — work the same way: same panel, same data, same rules.",
+      "link": "See all 11 modules"
     },
     "caption": "Answers, books, certifies, processes, files, sells and charges · Without leaving WhatsApp or your website chat",
     "posterAlt": "Still from Aurora's main video: the service dashboard with the day's conversations",
@@ -140,7 +140,7 @@
         "label": "Service with no opening hours and no queues"
       },
       {
-        "value": "12",
+        "value": "11",
         "accent": "",
         "label": "Modules on a single platform; turn on only the ones you need"
       },
@@ -210,7 +210,7 @@
   "modules": {
     "rule": [
       "Modules",
-      "12 videos"
+      "On video"
     ],
     "intro": "One platform",
     "protagonist": "Modular",
@@ -219,6 +219,7 @@
     "cardIntro": "Module",
     "next": "Next module",
     "listLabel": "Aurora modules",
+    "clipsLabel": "{module} videos",
     "items": {
       "atencion": {
         "label": "Service",
@@ -274,22 +275,26 @@
         "tag": "WhatsApp and email campaigns",
         "copy": "You reach the right people, on the channel they prefer.\nAnd you see what happened with every send."
       },
+      "tienda": {
+        "label": "Store",
+        "name": "Store",
+        "tag": "Catalogue and orders",
+        "copy": "From your catalogue or made to order, right in the chat.\nYour team prepares and ships it.",
+        "clips": [
+          {
+            "label": "From the catalogue",
+            "copy": "From your catalogue or made to order, right in the chat.\nYour team prepares and ships it."
+          },
+          {
+            "label": "Made to order",
+            "copy": "It asks for the details and a reference photo.\nYour team approves before charging."
+          }
+        ]
+      },
       "ventas": {
-        "label": "Chat orders",
+        "label": "Sales",
         "name": "Sales",
-        "tag": "Chat orders",
-        "copy": "It shows your menu, takes the order and collects.\nYour team prepares and ships it."
-      },
-      "encargos": {
-        "label": "Custom orders",
-        "name": "Sales",
-        "tag": "Custom orders",
-        "copy": "It asks for the details and a reference photo.\nYour team approves before charging."
-      },
-      "oportunidades": {
-        "label": "Opportunities",
-        "name": "Sales",
-        "tag": "Opportunities",
+        "tag": "Lead follow-up",
         "copy": "It spots who wants to buy.\nYour team closes with the full context."
       }
     },
