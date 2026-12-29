@@ -1,5 +1,5 @@
 /**
- * Los doce módulos de Aurora y el video que muestra cada uno.
+ * Los once módulos de Aurora y los videos que muestran cada uno.
  *
  * Aquí vive solo lo que no se traduce: el identificador, el grupo al que
  * pertenece y los archivos. El nombre, la etiqueta y el texto están en los
@@ -24,15 +24,20 @@ export type ModuleId =
   | "cobros"
   | "empleo"
   | "marketing"
-  | "ventas"
-  | "encargos"
-  | "oportunidades";
+  | "tienda"
+  | "ventas";
 
 export type ModuleMedia = {
   id: ModuleId;
   group: ModuleGroup;
   /** Duración del video, ya formateada: se imprime en el botón de play. */
   duration: string;
+  /**
+   * Archivos de video, sin extensión. Si falta, es uno solo y se llama como el
+   * módulo. Con más de uno, la ficha deja elegir entre ellos y el diccionario
+   * trae sus nombres en `clips`, en el mismo orden.
+   */
+  videos?: string[];
 };
 
 /** El orden manda: es el de las pastillas y el del botón «siguiente módulo». */
@@ -46,9 +51,20 @@ export const modules: ModuleMedia[] = [
   { id: "cobros", group: "operations", duration: "0:39" },
   { id: "empleo", group: "operations", duration: "0:39" },
   { id: "marketing", group: "sales", duration: "0:39" },
-  { id: "ventas", group: "sales", duration: "0:39" },
-  { id: "encargos", group: "sales", duration: "0:39" },
-  { id: "oportunidades", group: "sales", duration: "0:39" },
+  {
+    id: "tienda",
+    group: "sales",
+    duration: "0:39",
+    videos: ["tienda-catalogo", "tienda-a-la-medida"],
+  },
+  {
+    id: "ventas",
+    group: "sales",
+    duration: "0:39",
+    /* No se llama `ventas`: esa ruta fue antes el video de pedidos, y una
+       caché podría seguir sirviéndolo. */
+    videos: ["ventas-seguimiento"],
+  },
 ];
 
 /** Grupos en el orden en que se muestran sobre las pastillas. */
@@ -61,9 +77,9 @@ export const moduleGroups: ModuleGroup[] = [
 /** El módulo que se ve al cargar la sección. */
 export const defaultModule: ModuleId = "tramites";
 
-export const moduleVideo = (id: ModuleId) => `/videos/modules/${id}.mp4`;
-export const modulePoster = (id: ModuleId) =>
-  `/videos/posters/modules/${id}.webp`;
+export const moduleVideo = (file: string) => `/videos/modules/${file}.mp4`;
+export const modulePoster = (file: string) =>
+  `/videos/posters/modules/${file}.webp`;
 
 /** Video de fondo del hero: 28 s, en bucle y sin audio. */
 export const heroVideo = {

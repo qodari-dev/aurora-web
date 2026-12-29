@@ -13,7 +13,7 @@ import { anchors } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
- * «Una plataforma modular»: las doce pastillas y el video del módulo elegido
+ * «Una plataforma modular»: los once módulos y el video del módulo elegido
  * (variante B del diseño: la lista arriba y el video a todo el ancho).
  *
  * El servidor arma las tarjetas —texto traducido + rutas de los archivos— y
@@ -24,17 +24,31 @@ export async function Modules() {
   const t = dict.modules;
 
   const cards: ModuleCard[] = modules.map((module) => {
-    const copy = t.items[module.id];
+    const item = t.items[module.id];
+    const clipCopy = "clips" in item ? item.clips : undefined;
 
     return {
-      ...module,
-      ...copy,
-      video: moduleVideo(module.id),
-      poster: modulePoster(module.id),
-      posterAlt: t.posterAlt.replace("{module}", copy.label),
-      playAriaLabel: dict.video.playModuleAria
-        .replace("{module}", copy.label)
-        .replace("{duration}", module.duration),
+      id: module.id,
+      group: module.group,
+      duration: module.duration,
+      label: item.label,
+      name: item.name,
+      tag: item.tag,
+      clips: (module.videos ?? [module.id]).map((file, index) => {
+        const clip = clipCopy?.[index];
+        const title = clip ? `${item.label}: ${clip.label}` : item.label;
+
+        return {
+          label: clip?.label ?? item.label,
+          copy: clip?.copy ?? item.copy,
+          video: moduleVideo(file),
+          poster: modulePoster(file),
+          posterAlt: t.posterAlt.replace("{module}", title),
+          playAriaLabel: dict.video.playModuleAria
+            .replace("{module}", title)
+            .replace("{duration}", module.duration),
+        };
+      }),
     };
   });
 
@@ -58,6 +72,7 @@ export async function Modules() {
         groups={moduleGroups.map((key) => ({ key, label: dict.nav[key] }))}
         labels={{
           list: t.listLabel,
+          clips: t.clipsLabel,
           next: t.next,
           play: dict.video.playFull,
           cardIntro: t.cardIntro,

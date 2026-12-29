@@ -128,8 +128,8 @@
       }
     ],
     "beyond": {
-      "body": "El video sigue un día y siete módulos. Los otros cinco —Encuestas, Agencia de empleo, Marketing, Pedidos a la medida y Oportunidades— trabajan igual: mismo panel, mismos datos, mismas reglas.",
-      "link": "Ver los 12 módulos"
+      "body": "El video sigue un día y siete módulos. Los otros cuatro —Encuestas, Agencia de empleo, Marketing y Ventas— trabajan igual: mismo panel, mismos datos, mismas reglas.",
+      "link": "Ver los 11 módulos"
     },
     "caption": "Atiende, agenda, certifica, tramita, radica, vende y cobra · Sin salir de WhatsApp ni del chat de tu web",
     "posterAlt": "Fragmento del video principal de Aurora: el panel de atención con las conversaciones del día",
@@ -140,7 +140,7 @@
         "label": "Atención sin horarios ni filas"
       },
       {
-        "value": "12",
+        "value": "11",
         "accent": "",
         "label": "Módulos en una sola plataforma; activas solo los que necesitas"
       },
@@ -210,7 +210,7 @@
   "modules": {
     "rule": [
       "Módulos",
-      "12 videos"
+      "En video"
     ],
     "intro": "Una plataforma",
     "protagonist": "Modular",
@@ -219,6 +219,7 @@
     "cardIntro": "Módulo de",
     "next": "Siguiente módulo",
     "listLabel": "Módulos de Aurora",
+    "clipsLabel": "Videos de {module}",
     "items": {
       "atencion": {
         "label": "Atención",
@@ -274,22 +275,26 @@
         "tag": "Campañas por WhatsApp y correo",
         "copy": "Le hablas a quien debes, por el canal que prefieras.\nY ves qué pasó con cada envío."
       },
+      "tienda": {
+        "label": "Tienda",
+        "name": "Tienda",
+        "tag": "Catálogo y pedidos",
+        "copy": "De tu catálogo o a la medida, directo en el chat.\nTu equipo lo prepara y lo despacha.",
+        "clips": [
+          {
+            "label": "Del catálogo",
+            "copy": "De tu catálogo o a la medida, directo en el chat.\nTu equipo lo prepara y lo despacha."
+          },
+          {
+            "label": "A la medida",
+            "copy": "Pide los detalles y la foto de referencia.\nTu equipo aprueba antes de cobrar."
+          }
+        ]
+      },
       "ventas": {
-        "label": "Pedidos por chat",
+        "label": "Ventas",
         "name": "Ventas",
-        "tag": "Pedidos por chat",
-        "copy": "Muestra tu menú, toma el pedido y cobra.\nTu equipo lo prepara y lo despacha."
-      },
-      "encargos": {
-        "label": "Pedidos a la medida",
-        "name": "Ventas",
-        "tag": "Pedidos a la medida",
-        "copy": "Pide los detalles y la foto de referencia.\nTu equipo aprueba antes de cobrar."
-      },
-      "oportunidades": {
-        "label": "Oportunidades",
-        "name": "Ventas",
-        "tag": "Oportunidades",
+        "tag": "Seguimiento de interesados",
         "copy": "Detecta quién quiere comprar.\nTu equipo cierra con todo el contexto."
       }
     },
