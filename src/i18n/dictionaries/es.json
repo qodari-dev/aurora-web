@@ -28,6 +28,7 @@
   "video": {
     "play": "Reproducir",
     "playFull": "Ver video completo",
+    "listen": "Escuchar con voz",
     "playAria": "Reproducir el video, {duration}",
     "playModuleAria": "Ver el video completo del módulo de {module}, {duration}"
   },

@@ -28,10 +28,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={lang} />
       <WhyAurora />
-      <Overview />
+      <Overview locale={lang} />
       <HowItWorks />
-      <Modules />
-      <Platform />
+      <Modules locale={lang} />
+      <Platform locale={lang} />
       <Industries />
       <Security locale={lang} />
       <Faq />

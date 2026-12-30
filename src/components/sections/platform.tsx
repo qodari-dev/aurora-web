@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/section";
 import { SectionRule } from "@/components/ui/section-rule";
 import { Titular } from "@/components/ui/titular";
 import { anchors } from "@/config/navigation";
+import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
@@ -12,7 +13,7 @@ import { getDictionary } from "@/i18n/dictionaries";
  * real del producto (fotogramas del video de Atención, para que el sitio y
  * los videos hablen el mismo idioma visual).
  */
-export async function Platform() {
+export async function Platform({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
   const { integration, analytics } = dict.platform;
 
@@ -75,7 +76,7 @@ export async function Platform() {
             superior del bloque. */}
         <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col overflow-hidden rounded-lg bg-night">
           <Image
-            src="/product/datos-en-vivo.webp"
+            src={`/product/${locale}/datos-en-vivo.webp`}
             alt={integration.imageAlt}
             width={780}
             height={720}
@@ -93,7 +94,7 @@ export async function Platform() {
       <div className="flex flex-wrap-reverse items-center gap-10 lg:gap-14">
         <figure className="m-0 flex min-w-0 flex-1 basis-[30rem] flex-col overflow-hidden rounded-lg bg-night">
           <Image
-            src="/product/mide-y-mejora.webp"
+            src={`/product/${locale}/mide-y-mejora.webp`}
             alt={analytics.imageAlt}
             width={780}
             height={720}

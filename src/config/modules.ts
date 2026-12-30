@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 /**
  * Los once módulos de Aurora y los videos que muestran cada uno.
  *
@@ -6,10 +8,11 @@
  * diccionarios (`modules.items.<id>`), de modo que añadir un módulo obliga a
  * escribirlo en los dos idiomas.
  *
- * Los videos se renderizan en el proyecto `remotion/aurora` y se copian a
- * `public/videos/modules/` con `ffmpeg -c copy -movflags +faststart`
- * (sin recomprimir: el texto de la interfaz no admite otra pasada de h264).
- * El póster es un fotograma del propio video, a 1280×720 en WebP.
+ * Los videos se renderizan en el proyecto `remotion/aurora`, con locución y
+ * textos en cada idioma, y se copian a `public/videos/<idioma>/` con
+ * `ffmpeg -c copy -movflags +faststart` (sin recomprimir: el texto de la
+ * interfaz no admite otra pasada de h264). El póster es un fotograma del
+ * propio video, a 1280×720 en WebP. Los nombres son iguales en los dos idiomas.
  */
 
 export type ModuleGroup = "customerService" | "operations" | "sales";
@@ -77,19 +80,20 @@ export const moduleGroups: ModuleGroup[] = [
 /** El módulo que se ve al cargar la sección. */
 export const defaultModule: ModuleId = "tramites";
 
-export const moduleVideo = (file: string) => `/videos/modules/${file}.mp4`;
-export const modulePoster = (file: string) =>
-  `/videos/posters/modules/${file}.webp`;
+export const moduleVideo = (file: string, locale: Locale) =>
+  `/videos/${locale}/modules/${file}.mp4`;
+export const modulePoster = (file: string, locale: Locale) =>
+  `/videos/${locale}/posters/modules/${file}.webp`;
 
 /** Video de fondo del hero: 28 s, en bucle y sin audio. */
-export const heroVideo = {
-  src: "/videos/hero-loop.mp4",
-  poster: "/videos/posters/hero-loop.webp",
-} as const;
+export const heroVideo = (locale: Locale) => ({
+  src: `/videos/${locale}/hero-loop.mp4`,
+  poster: `/videos/${locale}/posters/hero-loop.webp`,
+});
 
 /** Video principal: el recorrido completo de un día con Aurora. */
-export const overviewVideo = {
-  src: "/videos/overview.mp4",
-  poster: "/videos/posters/overview.webp",
+export const overviewVideo = (locale: Locale) => ({
+  src: `/videos/${locale}/overview.mp4`,
+  poster: `/videos/${locale}/posters/overview.webp`,
   duration: "0:44",
-} as const;
+});

@@ -37,6 +37,7 @@ type ModuleShowcaseProps = {
     clips: string;
     next: string;
     play: string;
+    sound: string;
     cardIntro: string;
   };
 };
@@ -60,6 +61,8 @@ export function ModuleShowcase({
    * A partir de ahí cada cambio de módulo sigue reproduciendo solo.
    */
   const [autoPlay, setAutoPlay] = useState(false);
+  /* Quien activa la locución en un módulo la conserva en los siguientes. */
+  const [soundOn, setSoundOn] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -208,6 +211,9 @@ export function ModuleShowcase({
         <VideoPlayer
           key={clip.video}
           autoPlay={autoPlay}
+          soundOn={soundOn}
+          onSoundChange={setSoundOn}
+          soundLabel={labels.sound}
           src={clip.video}
           poster={clip.poster}
           posterAlt={clip.posterAlt}

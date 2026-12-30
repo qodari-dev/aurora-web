@@ -10,6 +10,7 @@ import {
   modules,
 } from "@/config/modules";
 import { anchors } from "@/config/navigation";
+import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
@@ -19,7 +20,7 @@ import { getDictionary } from "@/i18n/dictionaries";
  * El servidor arma las tarjetas —texto traducido + rutas de los archivos— y
  * el cliente solo se ocupa de cuál está seleccionada.
  */
-export async function Modules() {
+export async function Modules({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
   const t = dict.modules;
 
@@ -41,8 +42,8 @@ export async function Modules() {
         return {
           label: clip?.label ?? item.label,
           copy: clip?.copy ?? item.copy,
-          video: moduleVideo(file),
-          poster: modulePoster(file),
+          video: moduleVideo(file, locale),
+          poster: modulePoster(file, locale),
           posterAlt: t.posterAlt.replace("{module}", title),
           playAriaLabel: dict.video.playModuleAria
             .replace("{module}", title)
@@ -75,6 +76,7 @@ export async function Modules() {
           clips: t.clipsLabel,
           next: t.next,
           play: dict.video.playFull,
+          sound: dict.video.listen,
           cardIntro: t.cardIntro,
         }}
       />

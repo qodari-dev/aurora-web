@@ -28,6 +28,7 @@
   "video": {
     "play": "Play",
     "playFull": "Watch full video",
+    "listen": "Play with sound",
     "playAria": "Play the video, {duration}",
     "playModuleAria": "Watch the full video for the {module} module, {duration}"
   },

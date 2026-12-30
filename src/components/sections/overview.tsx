@@ -7,15 +7,17 @@ import { Titular } from "@/components/ui/titular";
 import { VideoPlayer } from "@/components/ui/video-player";
 import { overviewVideo } from "@/config/modules";
 import { anchors } from "@/config/navigation";
+import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
  * El video principal: 44 segundos con un día completo de operación, la línea
  * de horas que lo resume y las cuatro cifras de la plataforma.
  */
-export async function Overview() {
+export async function Overview({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
   const t = dict.overview;
+  const video = overviewVideo(locale);
 
   return (
     <Section id={anchors.overview.slice(1)}>
@@ -67,14 +69,14 @@ export async function Overview() {
             en pantallas anchas y baje entero bajo el texto en móvil. */}
         <VideoPlayer
           className="min-w-0 flex-[999_1_40rem]"
-          src={overviewVideo.src}
-          poster={overviewVideo.poster}
+          src={video.src}
+          poster={video.poster}
           posterAlt={t.posterAlt}
-          duration={overviewVideo.duration}
+          duration={video.duration}
           playLabel={dict.video.play}
           playAriaLabel={dict.video.playAria.replace(
             "{duration}",
-            overviewVideo.duration,
+            video.duration,
           )}
           caption={t.caption}
         />

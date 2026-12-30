@@ -37,6 +37,7 @@ import { localizedHref } from "@/i18n/routing";
 export async function Hero({ locale }: { locale: Locale }) {
   const dict = await getDictionary();
   const t = dict.hero;
+  const video = heroVideo(locale);
 
   return (
     <section
@@ -46,8 +47,8 @@ export async function Hero({ locale }: { locale: Locale }) {
       <video
         role="img"
         aria-label={t.videoAlt}
-        src={heroVideo.src}
-        poster={heroVideo.poster}
+        src={video.src}
+        poster={video.poster}
         autoPlay
         muted
         loop
